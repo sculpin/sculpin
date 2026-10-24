@@ -20,6 +20,8 @@ use Sculpin\Core\Source\SourceInterface;
  */
 interface SourcePermalinkFactoryInterface
 {
+    public const string PERMALINK_NONE = 'none';
+
     /**
      * Create a Permalink for a Source.
      */
