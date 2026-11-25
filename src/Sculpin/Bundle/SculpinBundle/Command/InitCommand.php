@@ -99,10 +99,10 @@ final class InitCommand extends AbstractCommand
 
         $questionHelper = new QuestionHelper();
 
-        $question = new Question('Title for your website:', self::DEFAULT_TITLE);
+        $question = new Question('Title for your website: ', self::DEFAULT_TITLE);
         $title ??= $questionHelper->ask($input, $output, $question);
 
-        $question = new Question('Sub-heading for your website:', self::DEFAULT_SUBTITLE);
+        $question = new Question('Sub-heading for your website: ', self::DEFAULT_SUBTITLE);
         $subTitle ??= $questionHelper->ask($input, $output, $question);
 
         $posts = false;
