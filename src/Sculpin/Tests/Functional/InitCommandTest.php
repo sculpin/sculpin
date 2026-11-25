@@ -107,13 +107,15 @@ final class InitCommandTest extends FunctionalTestCase
         $projectDir = self::projectDir();
         $this->assertProjectEmpty($projectDir);
 
+        $today = date('Y-m-d');
+
         $this->executeSculpin(['init', '-t', 'My Custom Title', '-s', 'Custom Subtitle', '-p']);
 
         $this->assertProjectInitialized(
             $projectDir,
             [
                 '/source/_posts',
-                '/source/_posts/first_post.md',
+                '/source/_posts/' . $today . '-first-post.md',
                 '/source/_views/post.html',
                 '/source/posts',
                 '/source/posts.html',

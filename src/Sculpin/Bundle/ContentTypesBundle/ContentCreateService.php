@@ -54,7 +54,7 @@ class ContentCreateService
         }
 
         // create the first content item in the storage folder
-        $firstPost            = $rootDir . '/source/_' . $plural . '/first_' . $singular . '.md';
+        $firstPost            = $rootDir . '/source/_' . $plural . '/' . date('Y-m-d') . '-first-' . $singular . '.md';
         $manifest[$firstPost] = $this->getFirstItem($singular, $taxonomies);
 
         return $manifest;
