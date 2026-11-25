@@ -313,7 +313,7 @@ final class InitCommand extends AbstractCommand
                 <p>There no recent posts.</p>
                 {% endfor %}
 
-                {% import 'macros.twig' as util %}
+                {% import 'macros.html.twig' as util %}
                 {{ util.pagination(page, site.url, '« Newer Posts', 'Older Posts »') }}
 
                 EOT
@@ -321,7 +321,7 @@ final class InitCommand extends AbstractCommand
         }
 
         $fs->dumpFile(
-            $projectDir . '/source/_views/default.html',
+            $projectDir . '/source/_views/default.html.twig',
             <<<EOT
             <html>
             <head><title>{{site.title}}</title></head>
@@ -334,7 +334,7 @@ final class InitCommand extends AbstractCommand
         );
 
         $fs->dumpFile(
-            $projectDir . '/source/_includes/macros.twig',
+            $projectDir . '/source/_includes/macros.html.twig',
             <<<EOT
             {% macro pagination(page, site_url, previous = 'Older', next = 'Newer') %}
                 <div class="pagination">

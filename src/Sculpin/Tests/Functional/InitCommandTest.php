@@ -116,15 +116,15 @@ final class InitCommandTest extends FunctionalTestCase
             [
                 '/source/_posts',
                 '/source/_posts/' . $today . '-first-post.md',
-                '/source/_views/post.html',
+                '/source/_views/post.html.twig',
                 '/source/posts',
-                '/source/posts.html',
+                '/source/posts.html.twig',
                 '/source/posts/categories',
-                '/source/posts/categories.html',
-                '/source/posts/categories/category.html',
+                '/source/posts/categories.html.twig',
+                '/source/posts/categories/category.html.twig',
                 '/source/posts/tags',
-                '/source/posts/tags.html',
-                '/source/posts/tags/tag.html',
+                '/source/posts/tags.html.twig',
+                '/source/posts/tags/tag.html.twig',
             ]
         );
 
@@ -188,9 +188,9 @@ final class InitCommandTest extends FunctionalTestCase
             $projectDir . '/app/SculpinKernel.php',
             $projectDir . '/source',
             $projectDir . '/source/_includes',
-            $projectDir . '/source/_includes/macros.twig',
+            $projectDir . '/source/_includes/macros.html.twig',
             $projectDir . '/source/_views',
-            $projectDir . '/source/_views/default.html',
+            $projectDir . '/source/_views/default.html.twig',
             $projectDir . '/source/index.md',
         ], array_map(fn ($file) => $projectDir . $file, $extraExpected));
 

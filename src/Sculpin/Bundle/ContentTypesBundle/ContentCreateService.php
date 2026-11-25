@@ -26,7 +26,7 @@ class ContentCreateService
         $manifest[$storageFolder] = self::DIRECTORY_FLAG;
 
         // content type index template
-        $index            = $rootDir . '/source/' . $plural . '.html';
+        $index            = $rootDir . '/source/' . $plural . '.html.twig';
         $manifest[$index] = $this->getIndexTemplate($plural, $singular);
 
         // ensure the views folder exists
@@ -34,14 +34,14 @@ class ContentCreateService
         $manifest[$storageFolder] = self::DIRECTORY_FLAG;
 
         // content type view template
-        $index            = $rootDir . '/source/_views/' . $singular . '.html';
+        $index            = $rootDir . '/source/_views/' . $singular . '.html.twig';
         $manifest[$index] = $this->getViewTemplate($plural, $taxonomies);
 
         foreach ($taxonomies as $taxonomy) {
             $singularTaxonomy = array_last(new EnglishInflector()->singularize($taxonomy));
 
             // content taxonomy index template
-            $index            = $rootDir . '/source/' . $plural . '/' . $taxonomy . '.html';
+            $index            = $rootDir . '/source/' . $plural . '/' . $taxonomy . '.html.twig';
             $manifest[$index] = $this->getTaxonomyIndexTemplate($plural, $taxonomy, $singularTaxonomy);
 
             // content taxonomy directory
@@ -49,7 +49,7 @@ class ContentCreateService
             $manifest[$storageFolder] = self::DIRECTORY_FLAG;
 
             // content taxonomy view template(s)
-            $index            = $rootDir . '/source/' . $plural . '/' . $taxonomy . '/' . $singularTaxonomy . '.html';
+            $index = $rootDir . '/source/' . $plural . '/' . $taxonomy . '/' . $singularTaxonomy . '.html.twig';
             $manifest[$index] = $this->getTaxonomyViewTemplate($plural, $singular, $singularTaxonomy);
         }
 
