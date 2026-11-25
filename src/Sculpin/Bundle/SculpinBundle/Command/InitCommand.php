@@ -321,7 +321,7 @@ final class InitCommand extends AbstractCommand
         }
 
         $fs->dumpFile(
-            $projectDir . '/source/_views/default.html.twig',
+            $projectDir . '/source/_layouts/default.html.twig',
             <<<EOT
             <html>
             <head><title>{{site.title}}</title></head>

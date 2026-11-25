@@ -30,11 +30,11 @@ class ContentCreateService
         $manifest[$index] = $this->getIndexTemplate($plural, $singular);
 
         // ensure the views folder exists
-        $storageFolder            = $rootDir . '/source/_views';
+        $storageFolder            = $rootDir . '/source/_layouts';
         $manifest[$storageFolder] = self::DIRECTORY_FLAG;
 
         // content type view template
-        $index            = $rootDir . '/source/_views/' . $singular . '.html.twig';
+        $index            = $rootDir . '/source/_layouts/' . $singular . '.html.twig';
         $manifest[$index] = $this->getViewTemplate($plural, $taxonomies);
 
         foreach ($taxonomies as $taxonomy) {
