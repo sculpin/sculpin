@@ -114,7 +114,7 @@ final class InitCommandTest extends FunctionalTestCase
             [
                 '/source/_posts',
                 '/source/_posts/first_post.md',
-                '/source/_views/post.html',
+                '/source/_layouts/post.html',
                 '/source/posts',
                 '/source/posts.html',
                 '/source/posts/categories',
@@ -187,8 +187,8 @@ final class InitCommandTest extends FunctionalTestCase
             $projectDir . '/source',
             $projectDir . '/source/_includes',
             $projectDir . '/source/_includes/macros.twig',
-            $projectDir . '/source/_views',
-            $projectDir . '/source/_views/default.html',
+            $projectDir . '/source/_layouts',
+            $projectDir . '/source/_layouts/default.html',
             $projectDir . '/source/index.md',
         ], array_map(fn ($file) => $projectDir . $file, $extraExpected));
 

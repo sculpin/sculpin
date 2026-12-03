@@ -151,7 +151,7 @@ class InBrowserEditorContentFetcher implements ContentFetcher
         }
 
         // Sort the list of source files by a specific algorithm:
-        // - Leading-Underscores (_posts, _partials, _includes, etc) go last
+        // - Leading-Underscores (_posts, _includes, _includes, etc) go last
         // - Deeper paths go second-to-last (subfolders)
         // - Otherwise, regular string comparison rules apply
         uksort($this->sourceMap, function (string $a, string $b) {

@@ -42,7 +42,7 @@ class Configuration implements ConfigurationInterface
                     ->scalarPrototype()->end()
                 ->end()
                 ->arrayNode('source_view_paths')
-                    ->defaultValue(['_views', '_layouts', '_includes', '_partials'])
+                    ->defaultValue(['_includes', '_layouts'])
                     ->scalarPrototype()->end()
                 ->end()
                 ->arrayNode('extensions')
