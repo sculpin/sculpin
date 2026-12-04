@@ -6,10 +6,8 @@
     <parameters>
         <parameter key="sculpin_theme.project_dir">themes</parameter>
         <parameter key="sculpin_theme.exclude_patterns" type="collection">
-            <parameter>%sculpin_theme.project_dir%/*/*/_views/**</parameter>
-            <parameter>%sculpin_theme.project_dir%/*/*/_layouts/**</parameter>
             <parameter>%sculpin_theme.project_dir%/*/*/_includes/**</parameter>
-            <parameter>%sculpin_theme.project_dir%/*/*/_partials/**</parameter>
+            <parameter>%sculpin_theme.project_dir%/*/*/_layouts/**</parameter>
             <parameter>%sculpin_theme.project_dir%/*/*/theme.yml</parameter>
         </parameter>
     </parameters>
