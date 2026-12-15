@@ -43,7 +43,7 @@ class ThemeTwigLoader implements LoaderInterface
 
     private function findPaths(array $theme, array $paths = []): array
     {
-        foreach (['_views', '_layouts', '_includes', '_partials'] as $type) {
+        foreach (['_includes', '_layouts'] as $type) {
             if (is_dir($viewPath = $theme['path'].'/'.$type)) {
                 $paths[] = $viewPath;
             }
