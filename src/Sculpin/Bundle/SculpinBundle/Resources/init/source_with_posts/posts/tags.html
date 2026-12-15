@@ -1,0 +1,14 @@
+---
+layout: default
+use: [posts_tags]
+---
+<h1>Tags</h1>
+<ul>
+    {% for tag,posts in data.posts_tags %}
+        <li>
+            <a href="/posts/tags/{{ tag|url_encode(true) }}">
+                {{ tag }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>

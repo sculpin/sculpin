@@ -1,0 +1,25 @@
+{% macro pagination(page, site_url, previous = 'Older', next = 'Newer') %}
+    <div class="pagination">
+        {% if page.pagination.previous_page or page.pagination.next_page %}
+            {% if page.pagination.previous_page %}
+                <a href="{{ site_url }}{{ page.pagination.previous_page.url }}" title="{{ previous }}">
+                    <span>{{ previous|raw }}</span>
+                </a>
+            {% endif %}
+            {% if page.pagination.next_page %}
+                <a href="{{ site_url }}{{ page.pagination.next_page.url }}" title="{{ next }}">
+                    <span>{{ next|raw}}</span>
+                </a>
+            {% endif %}
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% macro breadcrumb(items) %}
+    <div class="breadcrumb">
+        {% for url, label in items %}
+            {% if not loop.first %}<span>&raquo;</span>{% endif %}
+        <a href="{{site.url}}{{url}}">{{ label }}</a>
+        {% endfor %}
+    </div>
+{% endmacro %}

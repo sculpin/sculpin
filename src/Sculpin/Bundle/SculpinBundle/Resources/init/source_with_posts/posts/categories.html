@@ -1,0 +1,14 @@
+---
+layout: default
+use: [posts_categories]
+---
+<h1>Categories</h1>
+<ul>
+    {% for category,posts in data.posts_categories %}
+        <li>
+            <a href="/posts/categories/{{ category|url_encode(true) }}">
+                {{ category }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>

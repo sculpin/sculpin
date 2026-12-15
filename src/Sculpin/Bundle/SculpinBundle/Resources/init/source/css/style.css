@@ -1,0 +1,63 @@
+:root {
+    /* CSS HEX */
+    --tame-orange: #FFE5D6;
+    --blaze-orange: #ff5d00;
+    --dark-orange: #3D1600;
+
+    --carbon-white: #f5f5f5;
+    --carbon-grey: #878782;
+    --carbon-black: #1c1c1b;
+
+    --pine-blue: #32746d;
+
+    --fresh-sky: #00a6ed;
+
+    --pearl-aqua: #7de2d1;
+
+    --gradient-top: linear-gradient(0deg, #ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
+    --gradient-right: linear-gradient(90deg, #ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
+    --gradient-bottom: linear-gradient(180deg, #ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
+    --gradient-left: linear-gradient(270deg, #ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
+    --gradient-top-right: linear-gradient(45deg, #ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
+    --gradient-bottom-right: linear-gradient(135deg, #ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
+    --gradient-top-left: linear-gradient(225deg, #ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
+    --gradient-bottom-left: linear-gradient(315deg, #ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
+    --gradient-radial: radial-gradient(#ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
+
+    --background: var(--tame-orange);
+}
+
+body {
+    background-color: var(--background);
+}
+
+header {
+    background-color: var(--blaze-orange);
+    border-radius: 50px;
+    margin-left: 5rem;
+    margin-right: 5rem;
+    display: flex;
+}
+
+header > div {
+    color: var(--carbon-white);
+    font-weight: bolder;
+    font-size: 2em;
+}
+
+header > div > img {
+    background-color: var(--carbon-white);
+    border-radius: 500px;
+    border: 3px solid var(--pearl-aqua);
+    width: 32px;
+    height: 32px;
+    margin: 6px 13px 0 6px;
+}
+
+nav {
+
+}
+
+footer {
+
+}

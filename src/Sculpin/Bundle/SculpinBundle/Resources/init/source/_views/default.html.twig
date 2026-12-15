@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{site.title}}</title>
+
+    {% if site.description is defined %}<meta name="description" content="{{ site.description }}">{% endif %}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+    <link rel="stylesheet" type="text/css" href="/css/style.css" />
+
+    <meta property="og:title" content="{{ site.title }}">
+    {% if site.description is defined %}<meta name="og:description" content="{{ site.description }}">{% endif %}
+    <!--    <meta property="og:type"  content="article">-->
+    <!--    <meta property="og:url"   content="">-->
+    <!--    <meta property="og:image" content="">-->
+    <!--    <meta property="og:image:alt" content="">-->
+
+</head>
+<body>
+{% block content_wrapper %}
+    <header>
+        <div><img src="/img/512x512.png" alt=""></div>
+        <div>{{ site.title }}</div>
+        <div><a href="/">Home</a></div>
+    </header>
+
+    <nav>
+    </nav>
+
+    <main>
+    {% block content '' %}
+    </main>
+
+    <footer>
+    </footer>
+{% endblock content_wrapper %}
+</body>
+</html>

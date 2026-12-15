@@ -22,6 +22,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\ChoiceQuestion;
 use Symfony\Component\Console\Question\Question;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Finder\Finder;
 
 /**
  * Initialize default website configuration and structure.
@@ -92,6 +93,15 @@ final class InitCommand extends AbstractCommand
             }
         }
 
+        $projectDir = $this->getContainer()->getParameter('sculpin.project_dir');
+
+        // Ensure we're operating on a clean slate
+        if (!$this->ensureCleanSlate($projectDir, $output)) {
+            $output->writeln('<error>This command can only be run in an empty folder.</error>');
+
+            return self::PROJECT_FOLDER_NOT_EMPTY;
+        }
+
         $title    = $input->getOption('title');
         $subTitle = $input->getOption('subtitle');
         $enablePosts = $input->getOption('posts');
@@ -121,31 +131,23 @@ final class InitCommand extends AbstractCommand
             $posts = true;
         }
 
-        $projectDir = $this->getContainer()->getParameter('sculpin.project_dir');
         $output->writeln('Project Directory: <info>' . $projectDir . '</info>');
 
         $output->writeln('Initializing <info>./app</info> and <info>./source</info> for Sculpin' . "\n");
 
         // Actions:
 
-        // 1. Ensure we're operating on a clean slate
-        if (!$this->ensureCleanSlate($projectDir, $output)) {
-            $output->writeln('<error>This command can only be run in an uninitialized folder.</error>');
-
-            return self::PROJECT_FOLDER_NOT_EMPTY;
-        }
-
-        // 2. Create default Kernel
+        // 1. Create default Kernel
         $this->createDefaultKernel($projectDir);
 
-        // 3. Create default Site config files
+        // 2. Create default Site config files
         $this->createSiteKernelFile($projectDir, $posts);
         $this->createSiteConfigFile($projectDir, $title, $subTitle);
 
-        // 4. Create source folder (with or without posts)
+        // 3. Create source folder (with or without posts)
         $this->createSourceFolder($projectDir, $posts);
 
-        // 5. Create a .gitignore file.
+        // 4. Create a .gitignore file.
         $this->createGitignoreFile($projectDir);
 
         $output->writeln('<info>Success!</info>');
@@ -183,45 +185,17 @@ final class InitCommand extends AbstractCommand
 
     private function createDefaultKernel(string $projectDir): void
     {
-        $contents = <<<EOT
-        <?php
-
-        class SculpinKernel extends \Sculpin\Bundle\SculpinBundle\HttpKernel\AbstractKernel
-        {
-            protected function getAdditionalSculpinBundles(): array
-            {
-                return [
-        //            App\Bundle\ExampleBundle\AppExampleBundle:class,
-                ];
-            }
-        }
-
-        EOT;
-        $this->createFile($projectDir . '/app/SculpinKernel.php', $contents);
+        $fs = new Filesystem();
+        $fs->copy(__DIR__ . '/../Resources/init/app/SculpinKernel.php', $projectDir . '/app/SculpinKernel.php');
     }
 
     private function createSiteKernelFile(string $projectDir, bool $posts = false): void
     {
-        if ($posts) {
-            $contents = <<<EOT
-            sculpin_content_types:
-                posts:
-                    type: path
-                    path: _posts
-                    permalink: pretty
-                    taxonomies:
-                        - tags
-                        - categories
-            EOT;
-        } else {
-            $contents = <<<EOT
-            sculpin_content_types:
-                posts:
-                  enabled: false
-            EOT;
-        }
+        $fs = new Filesystem();
+        $src = __DIR__ . '/../Resources/init/app/config/'
+            . ($posts ? 'sculpin_kernel_posts.yaml' : 'sculpin_kernel_no_posts.yaml');
 
-        $this->createFile($projectDir . '/app/config/sculpin_kernel.yaml', $contents);
+        $fs->copy($src, $projectDir . '/app/config/sculpin_kernel.yaml');
     }
 
     private function createSiteConfigFile(
@@ -229,152 +203,28 @@ final class InitCommand extends AbstractCommand
         string $title,
         string $subTitle
     ): void {
-        $contents = <<<EOT
-        # These values will be available in your markdown and HTML twig templates, in the `site` object.
-        # Example: `{{ site.title }}`
-        title: "{$title}"
-        subtitle: "{$subTitle}"
-        url: ''
-
-        EOT;
-        $this->createFile($projectDir . '/app/config/sculpin_site.yaml', $contents);
+        $this->template(
+            __DIR__ . '/../Resources/init/app/config/sculpin_site.yaml',
+            $projectDir . '/app/config/sculpin_site.yaml',
+            ['title' => $title, 'subTitle' => $subTitle],
+        );
     }
 
     private function createSourceFolder(string $projectDir, bool $posts = false): void
     {
         $fs = new Filesystem();
 
-        if (!$posts) {
-            // Sites without posts get a bare-bones Index
+        $sourceDir = __DIR__ . '/../Resources/init/';
+        $sourcePath = $sourceDir . ($posts ? 'source_with_posts' : 'source');
+
+        $files = new Finder()->files()->ignoreVCS(true)->ignoreDotFiles(false)->in($sourcePath);
+
+        foreach ($files as $file) {
+            echo sprintf("Creating File: %s\n", $projectDir . '/source/' . $file->getRelativePathname());
             $fs->dumpFile(
-                $projectDir . '/source/index.md',
-                <<<EOT
-                ---
-                layout: default
-                ---
-
-                <h1>Welcome to {{site.title}}</h1>
-
-                EOT
+                $projectDir . '/source/' . $file->getRelativePathname(),
+                $file->getContents(),
             );
-        } else {
-            $fs->dumpFile(
-                $projectDir . '/source/index.md',
-                <<<EOT
-                ---
-                layout: default
-                generator: pagination
-                pagination:
-                    max_per_page: 6
-                use:
-                    - posts
-                ---
-
-                <h1>Welcome to {{site.title}}</h1>
-
-                <h2>Recent Posts</h2>
-                {% for post in page.pagination.items %}
-                    <article>
-                        <header>
-                            <div><h2><a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a></h2></div>
-                            <div>{{post.date|date("F j, Y")}}</div>
-                        </header>
-                        <div>
-                                {# Split the post into an array using explode().
-                                   Because we provide a length of 2, the "rest"
-                                   of the post will be stored in the second array
-                                   element, even if there are multiple breakpoints. #}
-                                {% set break_array =
-                                    post.blocks.content|split('<!-- break -->', 2) %}
-
-                                {# Output the first element of the array in raw mode #}
-                                {{ break_array[0]|raw }}
-
-                                {# Detect if there is more to the post. If the post
-                                   was only one array element with no breakpoints,
-                                   it would all have shown up. This Read More link should
-                                   only show up if there is overflow to the post. #}
-                                {% if break_array|length > 1 %}
-                                    <div><a href="{{ site.url }}{{ post.url }}">
-                                        Read more of this post »
-                                    </a></div>
-                                {% endif %}
-                        </div>
-                        {% if post.meta.tags %}
-                        <div>
-                            <small>Tags: {% for tag in post.meta.tags %}
-                            <a href="{{ site.url }}/posts/tags/{{ tag }}">{{ tag }}</a>
-                            {% endfor %}
-                            </small>
-                        </div>
-                        {% endif %}
-                    </article>
-                {% else %}
-                <p>There no recent posts.</p>
-                {% endfor %}
-
-                {% import 'macros.twig' as util %}
-                {{ util.pagination(page, site.url, '« Newer Posts', 'Older Posts »') }}
-
-                EOT
-            );
-        }
-
-        $fs->dumpFile(
-            $projectDir . '/source/_views/default.html',
-            <<<EOT
-            <html>
-            <head><title>{{site.title}}</title></head>
-            <body>
-            {% block content_wrapper %}{% block content '' %}{% endblock content_wrapper %}
-            </body>
-            </html>
-
-            EOT
-        );
-
-        $fs->dumpFile(
-            $projectDir . '/source/_includes/macros.twig',
-            <<<EOT
-            {% macro pagination(page, site_url, previous = 'Older', next = 'Newer') %}
-                <div class="pagination">
-                    {% if page.pagination.previous_page or page.pagination.next_page %}
-                        {% if page.pagination.previous_page %}
-                            <a href="{{ site_url }}{{ page.pagination.previous_page.url }}" title="{{ previous }}">
-                                <span>{{ previous|raw }}</span>
-                            </a>
-                        {% endif %}
-                        {% if page.pagination.next_page %}
-                            <a href="{{ site_url }}{{ page.pagination.next_page.url }}" title="{{ next }}">
-                                <span>{{ next|raw}}</span>
-                            </a>
-                        {% endif %}
-                    {% endif %}
-                </div>
-            {% endmacro %}
-
-            {% macro breadcrumb(items) %}
-                <div class="breadcrumb">
-                    {% for url, label in items %}
-                        {% if not loop.first %}<span>&raquo;</span>{% endif %}
-                    <a href="{{site.url}}{{url}}">{{ label }}</a>
-                    {% endfor %}
-                </div>
-            {% endmacro %}
-
-            EOT
-        );
-
-        if ($posts) {
-            $contentService = new ContentCreateService($projectDir);
-
-            $manifest = $contentService->generateBoilerplateManifest(
-                'posts',
-                'post',
-                ['tags', 'categories'],
-            );
-
-            $contentService->processManifest($manifest);
         }
     }
 
@@ -383,8 +233,8 @@ final class InitCommand extends AbstractCommand
         $this->createFile(
             $projectDir . '/.gitignore',
             <<<EOT
-            output_*/
-            vendor/
+            /output_*/
+            /vendor/
             EOT,
         );
     }
@@ -393,5 +243,17 @@ final class InitCommand extends AbstractCommand
     {
         $fs = new Filesystem();
         $fs->dumpFile($path, $contents);
+    }
+
+    private function template(string $src, string $dest, array $args): void
+    {
+        $fs = new Filesystem();
+        $tpl = $fs->readFile($src);
+
+        foreach ($args as $key => $value) {
+            $tpl = str_replace('##' . $key . '##', $value, $tpl);
+        }
+
+        $fs->dumpFile($dest, $tpl);
     }
 }

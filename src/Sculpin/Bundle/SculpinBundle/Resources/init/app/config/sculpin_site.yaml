@@ -1,0 +1,6 @@
+# These values will be available in your Markdown and HTML twig templates, in the `site` object.
+# You can add your own YAML values (including arrays) to provide data to your templates and pages.
+# Example from `_views/default.html`: `<title>{{ site.title }}</title>`
+title: "##title##"
+subtitle: "##subTitle##"
+url: ''
