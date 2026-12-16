@@ -39,13 +39,6 @@ class AntPathFilter implements FilterInterface
     public function match(SourceInterface $source): bool
     {
         $normalizedPath = $this->directorySeparatorNormalizer->normalize($source->relativePathname());
-
-        foreach ($this->patterns as $pattern) {
-            if ($this->antPathMatcher->match($pattern, $normalizedPath)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->patterns, fn($pattern) => $this->antPathMatcher->match($pattern, $normalizedPath));
     }
 }

@@ -5,7 +5,7 @@ namespace Functional;
 use PHPUnit\Framework\Attributes\Test;
 use Sculpin\Tests\Functional\FunctionalTestCase;
 
-class ComplexProviderLifecycleTest extends FunctionalTestCase
+final class ComplexProviderLifecycleTest extends FunctionalTestCase
 {
     protected const string PROJECT_DIR = '/__ComplexProviderLifecycleFixture__';
 

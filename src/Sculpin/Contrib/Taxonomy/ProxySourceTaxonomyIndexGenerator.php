@@ -49,7 +49,7 @@ readonly class ProxySourceTaxonomyIndexGenerator implements GeneratorInterface
             if (preg_match('/^(.+?)\.(.+)$/', $basename, $matches)) {
                 $urlTaxon = $this->permalinkStrategyCollection->process($taxon);
                 $indexType = $matches[2];
-                $suffix = in_array($indexType, ['xml', 'rss', 'json']) ? '.'.$indexType : '/';
+                $suffix = in_array($indexType, ['xml', 'rss', 'json'], true) ? '.'.$indexType : '/';
                 $permalink = $permalink.'/'.$urlTaxon.$suffix;
             }
 

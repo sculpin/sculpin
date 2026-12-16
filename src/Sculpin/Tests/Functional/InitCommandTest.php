@@ -193,7 +193,7 @@ final class InitCommandTest extends FunctionalTestCase
             $projectDir . '/source/_layouts',
             $projectDir . '/source/_layouts/default.html.twig',
             $projectDir . '/source/index.md',
-        ], array_map(fn ($file) => $projectDir . $file, $extraExpected));
+        ], array_map(fn ($file): string => $projectDir . $file, $extraExpected));
 
         $actual = array_keys(iterator_to_array($files));
 

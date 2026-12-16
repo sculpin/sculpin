@@ -49,10 +49,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
      * Enables loading JS and CSS for the editor, fetching hash info and metadata for files,
      * and updating/creating files in the Source Dir.
      *
-     * @param string $path
-     * @param ServerRequestInterface $request
-     * @param OutputInterface $output
-     * @return Response|null
      * @throws \Exception
      */
     public function handleRequest(
@@ -105,9 +101,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
      *
      * For generated files, such as Tags or Categories or Pagination, multiple
      * paths may map to the same Source file - the template for that type of page.
-     *
-     * @param SourceSet $set
-     * @return void
      */
     public function buildPathMap(SourceSet $set): void
     {
@@ -154,17 +147,19 @@ class InBrowserEditorContentFetcher implements ContentFetcher
         // - Leading-Underscores (_posts, _includes, etc) go last
         // - Deeper paths go second-to-last (subfolders)
         // - Otherwise, regular string comparison rules apply
-        uksort($this->sourceMap, function (string $a, string $b) {
+        uksort($this->sourceMap, function (string $a, string $b): int {
             $aStartsWithUnderscore = str_starts_with($a, '_');
             $aDepth = substr_count($a, DIRECTORY_SEPARATOR);
             $bStartsWithUnderscore = str_starts_with($b, '_');
             $bDepth = substr_count($b, DIRECTORY_SEPARATOR);
-
             if ($aStartsWithUnderscore && $bStartsWithUnderscore) {
                 return $b <=> $a;
-            } elseif ($aStartsWithUnderscore) {
+            }
+            if ($aStartsWithUnderscore) {
                 return 1;
-            } elseif ($bStartsWithUnderscore) {
+            }
+
+            if ($bStartsWithUnderscore) {
                 return -1;
             }
 
@@ -179,9 +174,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
     /**
      * Performs the ContentFetcher "fetchData" operation, returning the
      * HTML for the content being rendered.
-     *
-     * @param string $path
-     * @return string|null
      */
     public function fetchData(string $path): ?string
     {
@@ -196,10 +188,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
      * to display the In-Browser Editor.
      *
      * Skips unrecognized paths, non-HTML files, etc.
-     *
-     * @param string $path
-     * @param string $body
-     * @return string
      */
     protected function process(string $path, string $body): string
     {
@@ -250,8 +238,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
 
     /**
      * Fetch the raw editor JS
-     *
-     * @return string
      */
     public function editorJs(): string
     {
@@ -261,9 +247,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
     /**
      * Check if the provided path exists in the PathMap - and, if it does,
      * check if its corresponding Source file exists on disk.
-     *
-     * @param string $path
-     * @return bool
      */
     public function diskPathExists(string $path): bool
     {
@@ -278,9 +261,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
      * Check if the provided Source path exists in the Source Map,
      * and if it does, check if the corresponding rendered output
      * file exists under the docroot.
-     *
-     * @param string $sourcePath
-     * @return bool
      */
     public function sourceExists(string $sourcePath): bool
     {
@@ -297,10 +277,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
      * Write provided bytes to a file in the Source dir.
      *
      * Does not create new files! Only writes to existing files.
-     *
-     * @param string $sourcePath
-     * @param string $content
-     * @return void
      */
     public function save(string $sourcePath, string $content): void
     {
@@ -313,9 +289,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
 
     /**
      * Retrieve an MD5Hash of the requested rendered output file.
-     *
-     * @param string $path
-     * @return string|null
      */
     public function hash(string $path): ?string
     {
@@ -328,8 +301,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
 
     /**
      * Fetch the raw editor CSS
-     *
-     * @return string
      */
     public function editorCss(): string
     {
@@ -348,10 +319,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
      * Content Hash Generated may be "unknown" if the file
      * does not exist; but really, the whole request should
      * have skipped past that in such a scenario.
-     *
-     * @param string $path
-     * @param string $source
-     * @return array
      */
     public function getMetadata(string $path = '', string $source = ''): array
     {
@@ -395,10 +362,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
 
     /**
      * Returns a Response containing requested Metadata.
-     *
-     * @param string $url
-     * @param string $source
-     * @return Response
      */
     protected function getMetadataResponse(string $url, string $source): Response
     {
@@ -408,7 +371,7 @@ class InBrowserEditorContentFetcher implements ContentFetcher
                 ['Content-Type' => 'application/json'],
                 json_encode($this->getMetadata(path: $url, source: $source))
             );
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return new Response(
                 404,
                 ['Content-Type' => 'application/json'],
@@ -419,10 +382,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
 
     /**
      * Writes incoming changes to an existing file.
-     *
-     * @param ServerRequestInterface $request
-     * @param OutputInterface $output
-     * @return Response
      */
     public function applyUpdate(ServerRequestInterface $request, OutputInterface $output): Response
     {
@@ -451,10 +410,6 @@ class InBrowserEditorContentFetcher implements ContentFetcher
     /**
      * Creates the requested file if criteria are met, such as the file not
      * already existing.
-     *
-     * @param ServerRequestInterface $request
-     * @param OutputInterface $output
-     * @return Response
      */
     public function createFile(ServerRequestInterface $request, OutputInterface $output): Response
     {

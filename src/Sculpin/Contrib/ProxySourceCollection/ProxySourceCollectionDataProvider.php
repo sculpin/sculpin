@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Sculpin\Contrib\ProxySourceCollection;
 
+use Sculpin\Core\Source\SourceInterface;
 use Sculpin\Core\DataProvider\DataProviderInterface;
 use Sculpin\Core\Event\ConvertEvent;
 use Sculpin\Core\Event\SourceSetEvent;
@@ -100,15 +101,7 @@ class ProxySourceCollectionDataProvider implements DataProviderInterface, EventS
                 $this->collection[$source->sourceId()] = $this->factory->createProxySourceItem($source);
             }
         }
-
-        $foundAtLeastOne = false;
-
-        foreach ($sourceSetEvent->allSources() as $source) {
-            if ($this->filter->match($source)) {
-                $foundAtLeastOne = true;
-                break;
-            }
-        }
+        $foundAtLeastOne = array_any($sourceSetEvent->allSources(), fn(SourceInterface $source): bool => $this->filter->match($source));
 
         if (!$foundAtLeastOne) {
             echo "Didn't find at least one of this type : " . $this->dataProviderName . PHP_EOL;

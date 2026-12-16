@@ -39,9 +39,7 @@ final readonly class PaginationGenerator implements GeneratorInterface
     {
         $data = null;
         $config = $source->data()->get('pagination') ?: [];
-        if (!isset($config['provider'])) {
-            $config['provider'] = 'data.posts';
-        }
+        $config['provider'] ??= 'data.posts';
 
         if (preg_match('/^(data|page)\.(.+)$/', (string) $config['provider'], $matches)) {
             switch ($matches[1]) {

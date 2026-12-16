@@ -30,9 +30,7 @@ final class SourceSetTest extends TestCase
             $data
                 ->expects($this->any())
                 ->method('get')
-                ->willReturnCallback(function ($key) use ($dataMap) {
-                    return $dataMap[$key] ?? null;
-                });
+                ->willReturnCallback(fn($key) => $dataMap[$key] ?? null);
         }
 
         $source

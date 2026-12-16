@@ -150,7 +150,7 @@ class ProxySourceItem extends ProxySource implements ArrayAccess
     }
 
     #[ReturnTypeWillChange]
-    public function offsetGet($offset)
+    public function offsetGet($offset): mixed
     {
         if (method_exists($this, $offset)) {
             return call_user_func([$this, $offset]);

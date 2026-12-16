@@ -50,7 +50,7 @@ class ProxySourceCollection implements ArrayAccess, Iterator, Countable
     }
 
     #[ReturnTypeWillChange]
-    public function offsetGet($offset)
+    public function offsetGet($offset): mixed
     {
         return $this->items[$offset] ?? null;
     }
@@ -62,13 +62,13 @@ class ProxySourceCollection implements ArrayAccess, Iterator, Countable
     }
 
     #[ReturnTypeWillChange]
-    public function current()
+    public function current(): mixed
     {
         return current($this->items);
     }
 
     #[ReturnTypeWillChange]
-    public function key()
+    public function key(): mixed
     {
         return key($this->items);
     }

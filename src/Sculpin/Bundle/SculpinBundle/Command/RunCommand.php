@@ -83,7 +83,7 @@ class RunCommand extends AbstractCommand
             unset($inputData['--no-editor']);
         }
 
-        $inputData = $inputData + $input->getArguments();
+        $inputData += $input->getArguments();
         $inputData = array_filter($inputData);
 
         $commandInput = new ArrayInput($inputData);

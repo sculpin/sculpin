@@ -106,11 +106,10 @@ class SourceSet
      * When no sort function is provided, dataAwareSortHelper is used.
      *
      * @param callable|null $sortFunction   Default is $this->dataAwareSortHelper()
-     * @return void
      */
     public function sort(?callable $sortFunction = null): void
     {
-        $sortFunction ??= [$this, 'dataAwareSortHelper'];
+        $sortFunction ??= $this->dataAwareSortHelper(...);
 
         uasort($this->sources, $sortFunction);
         uasort($this->newSources, $sortFunction);
@@ -128,8 +127,6 @@ class SourceSet
      * which will ensure data providers and generators have full access to
      * formatted content blocks in the files they depend on.
      *
-     * @param SourceInterface $a
-     * @param SourceInterface $b
      * @return int      A sort value (-1, 0, 1) provided by the UFO operator
      */
     protected function dataAwareSortHelper(SourceInterface $a, SourceInterface $b): int

@@ -7,7 +7,7 @@ namespace Functional;
 use PHPUnit\Framework\Attributes\Test;
 use Sculpin\Tests\Functional\FunctionalTestCase;
 
-class GenerateFromTextileTest extends FunctionalTestCase
+final class GenerateFromTextileTest extends FunctionalTestCase
 {
     #[Test]
     public function shouldGenerateAnHtmlFileFromTextile(): void
@@ -42,7 +42,7 @@ class GenerateFromTextileTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function shouldGenerateHtmlUsingALayout()
+    public function shouldGenerateHtmlUsingALayout(): void
     {
         $this->addProjectFile(
             '/source/_layouts/my_layout.html.twig',
