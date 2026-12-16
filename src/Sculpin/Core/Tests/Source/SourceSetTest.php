@@ -72,13 +72,11 @@ final class SourceSetTest extends TestCase
     {
         $source000a = $this->makeTestSource('TestSource:000');
         $source000a
-            ->expects($this->any())
             ->method('content')
             ->willReturn('a');
 
         $source000b = $this->makeTestSource('TestSource:000');
         $source000b
-            ->expects($this->any())
             ->method('content')
             ->willReturn('b');
 
@@ -153,9 +151,9 @@ final class SourceSetTest extends TestCase
         $source001 = $this->makeTestSource('TestSource:001');
         $source002 = $this->makeTestSource('TestSource:002');
 
-        $source000->expects($this->any())->method('content')->willReturn('a');
-        $source001->expects($this->any())->method('content')->willReturn('b');
-        $source002->expects($this->any())->method('content')->willReturn('c');
+        $source000->method('content')->willReturn('a');
+        $source001->method('content')->willReturn('b');
+        $source002->method('content')->willReturn('c');
         $source000->expects($this->exactly(2))->method('isRaw')->willReturn(false);
 
         $sourceSet = new SourceSet([

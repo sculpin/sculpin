@@ -8,7 +8,6 @@ use Rector\Config\RectorConfig;
 use Rector\Php81\Rector\Array_\ArrayToFirstClassCallableRector;
 use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\AddSeeTestAnnotationRector;
-use Rector\PHPUnit\CodeQuality\Rector\MethodCall\RemoveExpectAnyFromMockRector;
 use Rector\Privatization\Rector\ClassMethod\PrivatizeFinalClassMethodRector;
 use Rector\Symfony\Symfony61\Rector\Class_\CommandConfigureToAttributeRector;
 use Rector\Symfony\Symfony73\Rector\Class_\CommandHelpToAttributeRector;
@@ -25,7 +24,6 @@ return RectorConfig::configure()
         NewlineBetweenClassLikeStmtsRector::class,
         CommandConfigureToAttributeRector::class,
         CommandHelpToAttributeRector::class,
-        RemoveExpectAnyFromMockRector::class,
         AddSeeTestAnnotationRector::class,
         ArrayExplicitBoolCompareRector::class,
         PrivatizeFinalClassMethodRector::class,
