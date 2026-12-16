@@ -96,7 +96,7 @@ final readonly class Sculpin
     /**
      * @param SourceSet $sourceSet The list of all sources
      * @param NullIo|IoInterface|null $io Helper for writing/overwriting console output
-     * @param bool $found
+     * @param bool &$found Side effect to indicate if updated sources were found
      * @return Sculpin
      */
     protected function generatePhase(SourceSet $sourceSet, NullIo|IoInterface|null $io, bool &$found): self
@@ -148,9 +148,10 @@ final readonly class Sculpin
     }
 
     /**
-     * @param SourceSet $sourceSet
-     * @param NullIo|IoInterface|null $io
-     * @param bool $found
+     * @param SourceSet $sourceSet The list of all sources
+     * @param NullIo|IoInterface|null $io Helper for writing/overwriting console output
+     * @param bool &$found Side effect to indicate if updated sources were found
+     *
      * @return Sculpin
      */
     protected function convertPhase(SourceSet $sourceSet, NullIo|IoInterface|null $io, bool &$found): self
@@ -191,9 +192,10 @@ final readonly class Sculpin
     /**
      * After formatting, dispatches the 'AFTER_FORMAT' event.
      *
-     * @param SourceSet $sourceSet
-     * @param NullIo|IoInterface|null $io
-     * @param bool $found
+     * @param SourceSet $sourceSet The list of all sources
+     * @param NullIo|IoInterface|null $io Helper for writing/overwriting console output
+     * @param bool &$found Side effect to indicate if updated sources were found
+     *
      * @return Sculpin
      */
     protected function formatPhase(SourceSet $sourceSet, NullIo|IoInterface|null $io, bool &$found): self
@@ -231,8 +233,8 @@ final readonly class Sculpin
     }
 
     /**
-     * @param SourceSet $sourceSet
-     * @param NullIo|IoInterface|null $io
+     * @param SourceSet $sourceSet The list of all sources
+     * @param NullIo|IoInterface|null $io Helper for writing/overwriting console output
      * @return Sculpin
      */
     protected function writeOutputPhase(SourceSet $sourceSet, NullIo|IoInterface|null $io): self
