@@ -3,6 +3,7 @@
 declare(strict_types=1);
 namespace Sculpin\Core\Tests\Source;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use League\MimeTypeDetection\FinfoMimeTypeDetector;
 use PHPUnit\Framework\TestCase;
@@ -50,9 +51,7 @@ final class FileSourceTest extends TestCase
         return $datasource;
     }
 
-    /**
-     * @dataProvider provideTestParseYaml
-     */
+    #[DataProvider('provideTestParseYaml')]
     public function testParseYaml(string $filename, string $msg): void
     {
         $expectedOutput = $this->getErrorMessage($filename, $msg);
@@ -65,7 +64,7 @@ final class FileSourceTest extends TestCase
         $this->assertEquals($expectedOutput, $output);
     }
 
-    public function provideTestParseYaml(): array
+    public static function provideTestParseYaml(): array
     {
         return [
             [__DIR__ . '/../Fixtures/valid/no-end-frontmatter.yml', ''],
