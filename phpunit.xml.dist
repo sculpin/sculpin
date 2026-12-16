@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" backupGlobals="false" backupStaticAttributes="false" colors="true" convertErrorsToExceptions="false" convertNoticesToExceptions="false" convertWarningsToExceptions="false" processIsolation="false" stopOnFailure="false" stopOnError="false" stopOnIncomplete="false" stopOnSkipped="false" bootstrap="vendor/autoload.php" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd">
-  <coverage includeUncoveredFiles="true">
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" backupGlobals="false" colors="true" processIsolation="false" stopOnFailure="false" stopOnError="false" stopOnIncomplete="false" stopOnSkipped="false" bootstrap="vendor/autoload.php" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd" cacheDirectory=".phpunit.cache" backupStaticProperties="false">
+  <testsuites>
+    <testsuite name="Sculpin Test Suite">
+      <directory>./src/Sculpin/Bundle/*/Tests</directory>
+      <directory>./src/Sculpin/Core/Tests</directory>
+      <directory>./src/Sculpin/Contrib/*/Tests</directory>
+      <directory>./src/Sculpin/Tests</directory>
+    </testsuite>
+  </testsuites>
+  <source>
     <include>
       <directory>./src/Sculpin/</directory>
     </include>
@@ -12,13 +20,5 @@
       <directory>./src/Sculpin/Core/vendor</directory>
       <directory>./src/Sculpin/Contrib/*/Tests</directory>
     </exclude>
-  </coverage>
-  <testsuites>
-    <testsuite name="Sculpin Test Suite">
-      <directory>./src/Sculpin/Bundle/*/Tests</directory>
-      <directory>./src/Sculpin/Core/Tests</directory>
-      <directory>./src/Sculpin/Contrib/*/Tests</directory>
-      <directory>./src/Sculpin/Tests</directory>
-    </testsuite>
-  </testsuites>
+  </source>
 </phpunit>
