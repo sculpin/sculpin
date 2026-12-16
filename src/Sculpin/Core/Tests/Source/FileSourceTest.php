@@ -22,11 +22,11 @@ final class FileSourceTest extends TestCase
     public function makeTestSource($filename, $hasChanged = true): FileSource
     {
         return new FileSource(
-            $this->makeTestDetector(),
-            $this->makeTestDatasource(),
-            new SplFileInfo($filename, '../Fixtures', $filename),
-            false,
-            true
+            detector: $this->makeTestDetector(),
+            dataSource: $this->makeTestDatasource(),
+            file: new SplFileInfo($filename, '../Fixtures', $filename),
+            isRaw: false,
+            hasChanged: true
         );
     }
 
@@ -55,11 +55,11 @@ final class FileSourceTest extends TestCase
     public function testParseYaml(string $filename, string $msg): void
     {
         $expectedOutput = $this->getErrorMessage($filename, $msg);
-        ob_end_flush();
+
         ob_start();
         $this->makeTestSource($filename);
         $output = ob_get_contents();
-        ob_clean();
+        ob_end_clean();
 
         $this->assertEquals($expectedOutput, $output);
     }
