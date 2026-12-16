@@ -14,11 +14,13 @@ declare(strict_types=1);
 namespace Sculpin\Core\Tests\Source;
 
 use Dflydev\DotAccessConfiguration\ConfigurationInterface;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sculpin\Core\Source\SourceSet;
 use Sculpin\Core\Source\SourceInterface;
 
+#[AllowMockObjectsWithoutExpectations]
 final class SourceSetTest extends TestCase
 {
     public function makeTestSource($sourceId, $hasChanged = true, array $dataMap = []): MockObject&SourceInterface
@@ -28,23 +30,19 @@ final class SourceSetTest extends TestCase
 
         if ($dataMap) {
             $data
-                ->expects($this->any())
                 ->method('get')
                 ->willReturnCallback(fn($key) => $dataMap[$key] ?? null);
         }
 
         $source
-            ->expects($this->any())
             ->method('sourceId')
             ->willReturn($sourceId);
 
         $source
-            ->expects($this->any())
             ->method('hasChanged')
             ->willReturn($hasChanged);
 
         $source
-            ->expects($this->any())
             ->method('data')
             ->willReturn($data);
 

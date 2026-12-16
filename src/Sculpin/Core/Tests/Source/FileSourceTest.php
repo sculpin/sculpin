@@ -3,6 +3,7 @@
 declare(strict_types=1);
 namespace Sculpin\Core\Tests\Source;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use League\MimeTypeDetection\FinfoMimeTypeDetector;
@@ -11,6 +12,7 @@ use Sculpin\Core\Source\FileSource;
 use Symfony\Component\Finder\SplFileInfo;
 use Sculpin\Core\Source\DataSourceInterface;
 
+#[AllowMockObjectsWithoutExpectations]
 final class FileSourceTest extends TestCase
 {
     /*
@@ -28,23 +30,21 @@ final class FileSourceTest extends TestCase
         );
     }
 
-    public function makeTestDetector(): MockObject
+    public function makeTestDetector(): MockObject&FinfoMimeTypeDetector
     {
         $detector = $this->createMock(FinfoMimeTypeDetector::class);
         $detector
-            ->expects($this->any())
             ->method('detectMimeType')
             ->willReturn('text/yml');
 
         return $detector;
     }
 
-    public function makeTestDatasource(): MockObject
+    public function makeTestDatasource(): MockObject&DataSourceInterface
     {
         $datasource = $this->createMock(DataSourceInterface::class);
 
         $datasource
-            ->expects($this->any())
             ->method('dataSourceId')
             ->willReturn('FilesystemDataSource:test');
 
