@@ -2,6 +2,7 @@
 
 namespace Functional;
 
+use PHPUnit\Framework\Attributes\Test;
 use Sculpin\Tests\Functional\FunctionalTestCase;
 
 class ComplexProviderLifecycleTest extends FunctionalTestCase
@@ -33,7 +34,7 @@ class ComplexProviderLifecycleTest extends FunctionalTestCase
         $this->assertGeneratedFileHasContent('/' . $expectedFile, $expectedFileContents);
     }
 
-    /** @test */
+    #[Test]
     public function testComplexLifecycleBuildsProperly_WhileWatching(): void
     {
         $sourcePage = __DIR__ . self::PROJECT_DIR . '/source/_clades/1-jacksons.html';
@@ -85,7 +86,7 @@ class ComplexProviderLifecycleTest extends FunctionalTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function testComplexLifecycleBuildsProperly_WhileUsingRun(): void
     {
         $sourcePage = __DIR__ . self::PROJECT_DIR . '/source/_clades/1-jacksons.html';

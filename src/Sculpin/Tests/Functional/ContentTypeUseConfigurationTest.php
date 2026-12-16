@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Sculpin\Tests\Functional;
 
+use PHPUnit\Framework\Attributes\Test;
+
 final class ContentTypeUseConfigurationTest extends FunctionalTestCase
 {
-    /** @test */
+    #[Test]
     public function shouldInjectDataProviderFromContentTypeConfiguration(): void
     {
         $this->addProjectDirectory('/source/_posts');
@@ -70,7 +72,7 @@ final class ContentTypeUseConfigurationTest extends FunctionalTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function shouldSupportStringUseConfiguration(): void
     {
         $this->addProjectDirectory('/source/_posts');
@@ -116,7 +118,7 @@ final class ContentTypeUseConfigurationTest extends FunctionalTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function shouldWorkWithoutUseConfiguration(): void
     {
         $this->addProjectDirectory('/source/_posts');

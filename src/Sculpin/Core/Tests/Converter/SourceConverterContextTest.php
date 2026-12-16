@@ -25,7 +25,7 @@ final class SourceConverterContextTest extends TestCase
         $source
             ->expects($this->once())
             ->method('content')
-            ->will($this->returnValue('hello world'));
+            ->willReturn('hello world');
 
         $sourceConverterContext = new SourceConverterContext($source);
 

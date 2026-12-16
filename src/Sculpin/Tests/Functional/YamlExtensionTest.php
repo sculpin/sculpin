@@ -4,16 +4,18 @@ declare(strict_types=1);
 
 namespace Sculpin\Tests\Functional;
 
+use PHPUnit\Framework\Attributes\Test;
+
 final class YamlExtensionTest extends FunctionalTestCase
 {
-    /** @test */
+    #[Test]
     public function shouldUseKernelAndSiteConfigInYamlFormat(): void
     {
         // The default test project scaffolds empty .yml config files;
         // remove them so the .yaml files are not shadowed.
-        static::$fs->remove([
-            static::projectDir().'/app/config/sculpin_kernel.yml',
-            static::projectDir().'/app/config/sculpin_site.yml',
+        self::$fs->remove([
+            self::projectDir().'/app/config/sculpin_kernel.yml',
+            self::projectDir().'/app/config/sculpin_site.yml',
         ]);
 
         $this->writeToProjectFile(
@@ -54,12 +56,12 @@ final class YamlExtensionTest extends FunctionalTestCase
         $this->assertGeneratedFileHasContent('/hello_world/index.html', 'title: "YAML Project"');
     }
 
-    /** @test */
+    #[Test]
     public function shouldUseYamlSiteConfigWhenYmlIsMissing(): void
     {
         // The default test project scaffolds an empty .yml site config;
         // remove it so the .yaml file is not shadowed.
-        static::$fs->remove(static::projectDir().'/app/config/sculpin_site.yml');
+        self::$fs->remove(self::projectDir().'/app/config/sculpin_site.yml');
 
         $this->writeToProjectFile(
             '/app/config/sculpin_site.yaml',
@@ -73,7 +75,7 @@ final class YamlExtensionTest extends FunctionalTestCase
         $this->assertGeneratedFileHasContent('/hello_world/index.html', 'title: "YAML Project"');
     }
 
-    /** @test */
+    #[Test]
     public function shouldDetectThemeWithYamlMetadataFile(): void
     {
         $this->writeToProjectFile(
@@ -90,7 +92,7 @@ final class YamlExtensionTest extends FunctionalTestCase
         $this->assertStringContainsString('test/test-theme *', $this->executeOutput);
     }
 
-    /** @test */
+    #[Test]
     public function shouldPreferYmlOverYamlWhenBothExist(): void
     {
         // The default .yml site config exists from the test project scaffold;

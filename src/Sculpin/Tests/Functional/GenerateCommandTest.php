@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Sculpin\Tests\Functional;
 
+use PHPUnit\Framework\Attributes\Test;
+
 final class GenerateCommandTest extends FunctionalTestCase
 {
     public const string CONFIG_FILE = DIRECTORY_SEPARATOR . 'app'
@@ -17,7 +19,7 @@ final class GenerateCommandTest extends FunctionalTestCase
         $this->writeToProjectFile(self::CONFIG_FILE, '');
     }
 
-    /** @test */
+    #[Test]
     public function shouldGenerateInSpecifiedOutputDir(): void
     {
         $this->copyFixtureToProject(__DIR__ . '/Fixture/source/blog_index.html', '/source/index.html');
@@ -32,7 +34,7 @@ final class GenerateCommandTest extends FunctionalTestCase
         $this->assertProjectHasFile($filePath, $msg);
     }
 
-    /** @test */
+    #[Test]
     public function shouldGenerateUsingSpecifiedSourceDir(): void
     {
         $filePath  = '/output_test/index.html';
@@ -64,7 +66,7 @@ final class GenerateCommandTest extends FunctionalTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function shouldExposeWebpackManifestInTwig(): void
     {
         $this->configureForWebpack();
@@ -81,7 +83,7 @@ final class GenerateCommandTest extends FunctionalTestCase
         $this->assertGeneratedFileHasContent($filePath, 'Testing JS /build/js/app.43dcc737.js');
     }
 
-    /** @test */
+    #[Test]
     public function shouldGenerateUsingSiteVariables(): void
     {
         $this->copyFixtureToProject(__DIR__ . '/Fixture/config/sculpin_site.yml', '/app/config/sculpin_site.yml', true);

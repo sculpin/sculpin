@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sculpin\Tests\Functional;
 
+use PHPUnit\Framework\Attributes\Test;
 use Sculpin\Bundle\SculpinBundle\Command\InitCommand;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Yaml\Yaml;
@@ -22,7 +23,7 @@ final class InitCommandTest extends FunctionalTestCase
         $this->finder = new Finder();
     }
 
-    /** @test */
+    #[Test]
     public function shouldInitSpecifiedOutputDir(): void
     {
         $projectDir = self::projectDir();
@@ -47,7 +48,7 @@ final class InitCommandTest extends FunctionalTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function shouldFailWhenAppOrSourceFoldersExist(): void
     {
         $projectDir = self::projectDir();
@@ -76,7 +77,7 @@ final class InitCommandTest extends FunctionalTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function shouldInitWithSpecifiedParameters_NoPosts(): void
     {
         $projectDir = self::projectDir();
@@ -101,7 +102,7 @@ final class InitCommandTest extends FunctionalTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function shouldInitWithSpecifiedParameters_PostsEnabled(): void
     {
         $projectDir = self::projectDir();

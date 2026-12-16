@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Sculpin\Tests\Functional;
 
+use PHPUnit\Framework\Attributes\Test;
+
 final class GenerateFromPostsTest extends FunctionalTestCase
 {
-    /** @test */
+    #[Test]
     public function shouldGenerateAnHtmlFileFromEmptyPost(): void
     {
         $this->copyFixtureToProject(__DIR__ . '/Fixture/source/blog_index.html', '/source/index.html');
@@ -17,7 +19,7 @@ final class GenerateFromPostsTest extends FunctionalTestCase
         $this->assertProjectHasGeneratedFile('/index.html');
     }
 
-    /** @test */
+    #[Test]
     public function shouldConvertStringTagToArrayOnDrafts(): void
     {
         $this->addProjectDirectory('/source/_posts');
@@ -62,7 +64,7 @@ final class GenerateFromPostsTest extends FunctionalTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function shouldProperlyHandleContentTypesAndKeepThemSeparated(): void
     {
         $this->addProjectDirectory('/source/_posts');

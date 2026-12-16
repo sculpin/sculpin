@@ -34,7 +34,7 @@ final class FileSourceTest extends TestCase
         $detector
             ->expects($this->any())
             ->method('detectMimeType')
-            ->will($this->returnValue('text/yml'));
+            ->willReturn('text/yml');
 
         return $detector;
     }
@@ -46,7 +46,7 @@ final class FileSourceTest extends TestCase
         $datasource
             ->expects($this->any())
             ->method('dataSourceId')
-            ->will($this->returnValue('FilesystemDataSource:test'));
+            ->willReturn('FilesystemDataSource:test');
 
         return $datasource;
     }

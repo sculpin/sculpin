@@ -6,6 +6,7 @@ namespace Sculpin\Core\Tests\Permalink;
 
 use Dflydev\DotAccessConfiguration\Configuration;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Sculpin\Core\Permalink\Permalink;
 use Sculpin\Core\Permalink\SourcePermalinkFactory;
@@ -14,9 +15,7 @@ use Sculpin\Core\Source\SourceInterface;
 
 final class SourcePermalinkFactoryTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     #[DataProvider('provideCreateData')]
     public function testCreate(string $defaultPermalink, SourceInterface $source, Permalink $expectedPermalink): void
     {

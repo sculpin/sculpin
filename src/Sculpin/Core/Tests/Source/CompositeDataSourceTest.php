@@ -28,7 +28,7 @@ final class CompositeDataSourceTest extends TestCase
         $dataSource
             ->expects($this->any())
             ->method('dataSourceId')
-            ->will($this->returnValue($dataSourceId));
+            ->willReturn($dataSourceId);
 
         return $dataSource;
     }
