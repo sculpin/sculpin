@@ -101,7 +101,10 @@ class ProxySourceCollectionDataProvider implements DataProviderInterface, EventS
                 $this->collection[$source->sourceId()] = $this->factory->createProxySourceItem($source);
             }
         }
-        $foundAtLeastOne = array_any($sourceSetEvent->allSources(), fn(SourceInterface $source): bool => $this->filter->match($source));
+        $foundAtLeastOne = array_any(
+            $sourceSetEvent->allSources(),
+            fn(SourceInterface $source): bool => $this->filter->match($source),
+        );
 
         if (!$foundAtLeastOne) {
             echo "Didn't find at least one of this type : " . $this->dataProviderName . PHP_EOL;

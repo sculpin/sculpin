@@ -248,7 +248,10 @@ class ContentCreateService
     {
         $title = ucfirst($singular);
 
-        $taxonomyFrontMatter = implode("\n", array_map(fn ($taxonomy): string => "$taxonomy:\n  - example", $taxonomies));
+        $taxonomyFrontMatter = implode(
+            "\n",
+            array_map(fn($taxonomy): string => "$taxonomy:\n  - example", $taxonomies),
+        );
 
         return <<<EOT
         ---
