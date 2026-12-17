@@ -13,22 +13,23 @@ declare(strict_types=1);
 
 namespace Sculpin\Core\Tests\Source;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sculpin\Core\Source\CompositeDataSource;
 use Sculpin\Core\Source\SourceSet;
 use Sculpin\Core\Source\DataSourceInterface;
 
+#[AllowMockObjectsWithoutExpectations]
 final class CompositeDataSourceTest extends TestCase
 {
-    public function makeDataSource($dataSourceId): MockObject
+    public function makeDataSource($dataSourceId): MockObject&DataSourceInterface
     {
         $dataSource = $this->createMock(DataSourceInterface::class);
 
         $dataSource
-            ->expects($this->any())
             ->method('dataSourceId')
-            ->will($this->returnValue($dataSourceId));
+            ->willReturn($dataSourceId);
 
         return $dataSource;
     }

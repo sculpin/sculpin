@@ -111,10 +111,8 @@ final class ConsoleIo implements IoInterface
         $messages = implode($newline ? "\n" : '', (array) $messages);
 
         // since overwrite is supposed to overwrite last message...
-        if (!isset($size)) {
-            // removing possible formatting of lastMessage with strip_tags
-            $size = strlen(strip_tags($this->lastMessage));
-        }
+        // removing possible formatting of lastMessage with strip_tags
+        $size ??= strlen(strip_tags($this->lastMessage));
 
         // ...let's fill its length with backspaces
         $this->write(str_repeat("\x08", $size), false);

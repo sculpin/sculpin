@@ -43,7 +43,7 @@
     },
     "require-dev": {
         "phpdocumentor/reflection-docblock": "^5.6",
-        "phpunit/phpunit": "^9.6",
+        "phpunit/phpunit": "^13.5",
         "squizlabs/php_codesniffer": "^4.0",
         "symfony/css-selector": "^7.4",
         "symfony/dom-crawler": "^7.4",

@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Sculpin\Tests\Functional;
 
+use PHPUnit\Framework\Attributes\Test;
+
 final class GenerateFromMarkdownTest extends FunctionalTestCase
 {
-    /** @test */
+    #[Test]
     public function shouldGenerateAnHtmlFileFromMarkdown(): void
     {
         $this->copyFixtureToProject(__DIR__ . '/Fixture/source/hello_world.md', '/source/hello_world.md');
@@ -16,7 +18,7 @@ final class GenerateFromMarkdownTest extends FunctionalTestCase
         $this->assertProjectHasGeneratedFile('/hello_world/index.html');
     }
 
-    /** @test */
+    #[Test]
     public function shouldGenerateHtmlContentFromMarkdown(): void
     {
         $this->copyFixtureToProject(__DIR__ . '/Fixture/source/hello_world.md', '/source/hello_world.md');
@@ -28,7 +30,7 @@ final class GenerateFromMarkdownTest extends FunctionalTestCase
         $this->assertStringContainsString('Hello World', $crawler->filter('h1')->text());
     }
 
-    /** @test */
+    #[Test]
     public function shouldGenerateIntoNestedDirectories(): void
     {
         $this->copyFixtureToProject(__DIR__ . '/Fixture/source/hello_world.md', '/source/hello/world.md');
@@ -38,7 +40,7 @@ final class GenerateFromMarkdownTest extends FunctionalTestCase
         $this->assertProjectHasGeneratedFile('/hello/world/index.html');
     }
 
-    /** @test */
+    #[Test]
     public function shouldGenerateHtmlUsingALayout(): void
     {
         $this->addProjectFile('/source/_layouts/my_layout.html.twig', <<<EOT
@@ -69,7 +71,7 @@ final class GenerateFromMarkdownTest extends FunctionalTestCase
         $this->assertStringContainsString('Hello World', $pageContentEl->text());
     }
 
-    /** @test */
+    #[Test]
     public function shouldRefreshGeneratedHtmlAfterFilesystemChange(): void
     {
         $layoutFile    = '/source/_layouts/my_layout.html.twig';
@@ -165,7 +167,7 @@ final class GenerateFromMarkdownTest extends FunctionalTestCase
         $process->stop(0);
     }
 
-    /** @test */
+    #[Test]
     public function shouldPassThruFilesWithNoExtension(): void
     {
         $this->copyFixtureToProject(__DIR__ . '/Fixture/source/hello_world.md', '/source/hello_world');
@@ -180,7 +182,7 @@ final class GenerateFromMarkdownTest extends FunctionalTestCase
         $this->assertGeneratedFileHasContent('/hello_world2', '# Hello World');
     }
 
-    /** @test */
+    #[Test]
     public function shouldSkipContentTypeFilesWithNoExtension(): void
     {
         $this->addProjectDirectory('/source/_posts');
@@ -217,7 +219,7 @@ final class GenerateFromMarkdownTest extends FunctionalTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function shouldSkipHiddenFilesSilently(): void
     {
         $this->addProjectDirectory('/source/_posts');

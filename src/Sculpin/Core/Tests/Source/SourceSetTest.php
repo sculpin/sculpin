@@ -14,11 +14,13 @@ declare(strict_types=1);
 namespace Sculpin\Core\Tests\Source;
 
 use Dflydev\DotAccessConfiguration\ConfigurationInterface;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sculpin\Core\Source\SourceSet;
 use Sculpin\Core\Source\SourceInterface;
 
+#[AllowMockObjectsWithoutExpectations]
 final class SourceSetTest extends TestCase
 {
     public function makeTestSource($sourceId, $hasChanged = true, array $dataMap = []): MockObject&SourceInterface
@@ -28,25 +30,19 @@ final class SourceSetTest extends TestCase
 
         if ($dataMap) {
             $data
-                ->expects($this->any())
                 ->method('get')
-                ->willReturnCallback(function ($key) use ($dataMap) {
-                    return $dataMap[$key] ?? null;
-                });
+                ->willReturnCallback(fn($key) => $dataMap[$key] ?? null);
         }
 
         $source
-            ->expects($this->any())
             ->method('sourceId')
-            ->will($this->returnValue($sourceId));
+            ->willReturn($sourceId);
 
         $source
-            ->expects($this->any())
             ->method('hasChanged')
-            ->will($this->returnValue($hasChanged));
+            ->willReturn($hasChanged);
 
         $source
-            ->expects($this->any())
             ->method('data')
             ->willReturn($data);
 
@@ -76,15 +72,13 @@ final class SourceSetTest extends TestCase
     {
         $source000a = $this->makeTestSource('TestSource:000');
         $source000a
-            ->expects($this->any())
             ->method('content')
-            ->will($this->returnValue('a'));
+            ->willReturn('a');
 
         $source000b = $this->makeTestSource('TestSource:000');
         $source000b
-            ->expects($this->any())
             ->method('content')
-            ->will($this->returnValue('b'));
+            ->willReturn('b');
 
         $sourceSet = new SourceSet;
 
@@ -157,9 +151,9 @@ final class SourceSetTest extends TestCase
         $source001 = $this->makeTestSource('TestSource:001');
         $source002 = $this->makeTestSource('TestSource:002');
 
-        $source000->expects($this->any())->method('content')->will($this->returnValue('a'));
-        $source001->expects($this->any())->method('content')->will($this->returnValue('b'));
-        $source002->expects($this->any())->method('content')->will($this->returnValue('c'));
+        $source000->method('content')->willReturn('a');
+        $source001->method('content')->willReturn('b');
+        $source002->method('content')->willReturn('c');
         $source000->expects($this->exactly(2))->method('isRaw')->willReturn(false);
 
         $sourceSet = new SourceSet([

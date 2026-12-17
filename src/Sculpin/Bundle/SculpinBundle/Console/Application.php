@@ -175,7 +175,7 @@ final class Application extends BaseApplication
         foreach ($container->getParameter('console.command.ids') as $id) {
             if (!isset($lazyCommandIds[$id])) {
                 try {
-                    $this->add($container->get($id));
+                    $this->addCommand($container->get($id));
                 } catch (\Exception $e) {
                     $this->registrationErrors[] = $e;
                 } catch (\Throwable $e) {
@@ -191,7 +191,7 @@ final class Application extends BaseApplication
             $output = $output->getErrorOutput();
         }
 
-        (new SymfonyStyle($input, $output))->warning('Some commands could not be registered:');
+        new SymfonyStyle($input, $output)->warning('Some commands could not be registered:');
 
         foreach ($this->registrationErrors as $error) {
             $this->doRenderThrowable($error, $output);

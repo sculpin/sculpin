@@ -6,9 +6,9 @@ use PHPUnit\Framework\TestCase;
 use Sculpin\Contrib\Taxonomy\PermalinkStrategy\ToyRocketStrategy;
 use Sculpin\Contrib\Taxonomy\PermalinkStrategyCollection;
 
-class PermalinkStrategyCollectionTest extends TestCase
+final class PermalinkStrategyCollectionTest extends TestCase
 {
-    public function testPushAndProcess()
+    public function testPushAndProcess(): void
     {
         $mock = $this->createMock(ToyRocketStrategy::class);
         $mock->expects($this->once())->method('process');

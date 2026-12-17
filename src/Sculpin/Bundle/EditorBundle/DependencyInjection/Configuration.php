@@ -28,7 +28,7 @@ class Configuration implements ConfigurationInterface
     {
         $treeBuilder = new TreeBuilder('sculpin_editor');
 
-        $rootNode = $treeBuilder->getRootNode();
+        $treeBuilder->getRootNode();
 
         return $treeBuilder;
     }

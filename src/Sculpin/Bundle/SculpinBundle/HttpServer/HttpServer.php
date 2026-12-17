@@ -113,7 +113,7 @@ final class HttpServer
             $docroot,
             $fetcher,
             $output
-        ) {
+        ): Response {
             $path = $docroot . '/' . ltrim(rawurldecode($request->getUri()->getPath()), '/');
 
             if (is_dir($path)) {
@@ -124,7 +124,7 @@ final class HttpServer
                 ? $fetcher->handleRequest($path, $request, $output)
                 : null;
 
-            if ($response) {
+            if ($response instanceof Response) {
                 return $response;
             }
 

@@ -121,7 +121,7 @@ abstract class AbstractKernel extends Kernel
     #[\Override]
     public function boot(): void
     {
-        if (true === $this->booted) {
+        if ($this->booted) {
             return;
         }
 
@@ -159,6 +159,7 @@ abstract class AbstractKernel extends Kernel
     {
         $container = $this->buildContainer();
         $container->set('kernel', $this);
+
         $this->container = $container;
     }
 

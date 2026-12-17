@@ -81,11 +81,6 @@ final readonly class Sculpin
         }
     }
 
-    /**
-     * @param SourceSet $sourceSet
-     * @param string $eventName
-     * @return Sculpin
-     */
     protected function sendEvent(SourceSet $sourceSet, string $eventName): self
     {
         $this->eventDispatcher->dispatch(new SourceSetEvent($sourceSet), $eventName);
@@ -96,8 +91,7 @@ final readonly class Sculpin
     /**
      * @param SourceSet $sourceSet The list of all sources
      * @param NullIo|IoInterface|null $io Helper for writing/overwriting console output
-     * @param bool $found
-     * @return Sculpin
+     * @param bool &$found Side effect to indicate if updated sources were found
      */
     protected function generatePhase(SourceSet $sourceSet, NullIo|IoInterface|null $io, bool &$found): self
     {
@@ -117,6 +111,7 @@ final readonly class Sculpin
 
         $io->write('Generating: ', false);
         $io->write('', false);
+
         $counter = 0;
         $timer = microtime(true);
 
@@ -132,7 +127,6 @@ final readonly class Sculpin
 
     /**
      * @param SourceSet $sourceSet      The list of all sources
-     * @return Sculpin
      */
     protected function permalinkPhase(SourceSet $sourceSet): self
     {
@@ -148,10 +142,9 @@ final readonly class Sculpin
     }
 
     /**
-     * @param SourceSet $sourceSet
-     * @param NullIo|IoInterface|null $io
-     * @param bool $found
-     * @return Sculpin
+     * @param SourceSet $sourceSet The list of all sources
+     * @param NullIo|IoInterface|null $io Helper for writing/overwriting console output
+     * @param bool &$found Side effect to indicate if updated sources were found
      */
     protected function convertPhase(SourceSet $sourceSet, NullIo|IoInterface|null $io, bool &$found): self
     {
@@ -170,6 +163,7 @@ final readonly class Sculpin
 
         $io->write('Converting: ', false);
         $io->write('', false);
+
         $counter = 0;
         $timer = microtime(true);
 
@@ -191,10 +185,9 @@ final readonly class Sculpin
     /**
      * After formatting, dispatches the 'AFTER_FORMAT' event.
      *
-     * @param SourceSet $sourceSet
-     * @param NullIo|IoInterface|null $io
-     * @param bool $found
-     * @return Sculpin
+     * @param SourceSet $sourceSet The list of all sources
+     * @param NullIo|IoInterface|null $io Helper for writing/overwriting console output
+     * @param bool &$found Side effect to indicate if updated sources were found
      */
     protected function formatPhase(SourceSet $sourceSet, NullIo|IoInterface|null $io, bool &$found): self
     {
@@ -213,6 +206,7 @@ final readonly class Sculpin
 
         $io->write('Formatting: ', false);
         $io->write('', false);
+
         $counter = 0;
         $timer = microtime(true);
 
@@ -231,9 +225,8 @@ final readonly class Sculpin
     }
 
     /**
-     * @param SourceSet $sourceSet
-     * @param NullIo|IoInterface|null $io
-     * @return Sculpin
+     * @param SourceSet $sourceSet The list of all sources
+     * @param NullIo|IoInterface|null $io Helper for writing/overwriting console output
      */
     protected function writeOutputPhase(SourceSet $sourceSet, NullIo|IoInterface|null $io): self
     {

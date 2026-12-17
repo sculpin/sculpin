@@ -161,9 +161,7 @@ class SculpinContentTypesExtension extends Extension
 
             $publishDrafts = $setup['publish_drafts'];
 
-            if (null === $publishDrafts) {
-                $publishDrafts = 'prod' !== $container->getParameter('kernel.environment');
-            }
+            $publishDrafts ??= 'prod' !== $container->getParameter('kernel.environment');
 
             $draftsFilter = new Definition(DraftsFilter::class);
             $draftsFilter->addArgument($publishDrafts);

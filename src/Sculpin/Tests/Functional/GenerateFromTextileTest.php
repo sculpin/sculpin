@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Functional;
 
+use PHPUnit\Framework\Attributes\Test;
 use Sculpin\Tests\Functional\FunctionalTestCase;
 
-class GenerateFromTextileTest extends FunctionalTestCase
+final class GenerateFromTextileTest extends FunctionalTestCase
 {
-    /** @test */
+    #[Test]
     public function shouldGenerateAnHtmlFileFromTextile(): void
     {
         $this->copyFixtureToProject(__DIR__ . '/Fixture/source/hello_world.textile', '/source/hello_world.textile');
@@ -18,7 +19,7 @@ class GenerateFromTextileTest extends FunctionalTestCase
         $this->assertProjectHasGeneratedFile('/hello_world/index.html');
     }
 
-    /** @test */
+    #[Test]
     public function shouldGenerateHtmlContentFromTextile(): void
     {
         $this->copyFixtureToProject(__DIR__ . '/Fixture/source/hello_world.textile', '/source/hello_world.textile');
@@ -30,7 +31,7 @@ class GenerateFromTextileTest extends FunctionalTestCase
         $this->assertStringContainsString('Aenean id lacinia tellus.', $crawler->filter('h3')->text());
     }
 
-    /** @test */
+    #[Test]
     public function shouldGenerateIntoNestedDirectories(): void
     {
         $this->copyFixtureToProject(__DIR__ . '/Fixture/source/hello_world.textile', '/source/hello/world.textile');
@@ -40,8 +41,8 @@ class GenerateFromTextileTest extends FunctionalTestCase
         $this->assertProjectHasGeneratedFile('/hello/world/index.html');
     }
 
-    /** @test */
-    public function shouldGenerateHtmlUsingALayout()
+    #[Test]
+    public function shouldGenerateHtmlUsingALayout(): void
     {
         $this->addProjectFile(
             '/source/_layouts/my_layout.html.twig',
@@ -75,7 +76,7 @@ class GenerateFromTextileTest extends FunctionalTestCase
         $this->assertStringContainsString('Hello World', $pageContentEl->text());
     }
 
-    /** @test */
+    #[Test]
     public function shouldRefreshGeneratedHtmlAfterFilesystemChange(): void
     {
         $layoutFile = '/source/_layouts/my_layout.html.twig';
@@ -171,7 +172,7 @@ class GenerateFromTextileTest extends FunctionalTestCase
         $process->stop(0);
     }
 
-    /** @test */
+    #[Test]
     public function shouldPassThruFilesWithNoExtension(): void
     {
         $this->copyFixtureToProject(__DIR__ . '/Fixture/source/hello_world.textile', '/source/hello_world');
@@ -186,7 +187,7 @@ class GenerateFromTextileTest extends FunctionalTestCase
         $this->assertGeneratedFileHasContent('/hello_world2', 'h3. Aenean id lacinia tellus.');
     }
 
-    /** @test */
+    #[Test]
     public function shouldSkipContentTypeFilesWithNoExtension(): void
     {
         $this->addProjectDirectory('/source/_posts');
@@ -229,7 +230,7 @@ class GenerateFromTextileTest extends FunctionalTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function shouldSkipHiddenFilesSilently(): void
     {
         $this->addProjectDirectory('/source/_posts');

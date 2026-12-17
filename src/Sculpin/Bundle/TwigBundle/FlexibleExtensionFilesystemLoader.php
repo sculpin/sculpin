@@ -33,7 +33,7 @@ final class FlexibleExtensionFilesystemLoader implements LoaderInterface, EventS
 
     private array $cachedCacheKeyException = [];
 
-    private array $extensions = [];
+    private array $extensions;
 
     /**
      * @param string[] $sourcePaths

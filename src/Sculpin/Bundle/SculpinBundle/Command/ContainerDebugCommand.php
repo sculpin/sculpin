@@ -233,9 +233,7 @@ final class ContainerDebugCommand extends ContainerAwareCommand
                     $tags = $definition->getTag($showTagAttributes);
                     foreach ($tags as $tag) {
                         foreach ($tag as $key => $value) {
-                            if (!isset($maxTags[$key])) {
-                                $maxTags[$key] = strlen((string) $key);
-                            }
+                            $maxTags[$key] ??= strlen((string) $key);
 
                             if (strlen((string) $value) > $maxTags[$key]) {
                                 $maxTags[$key] = strlen((string) $value);

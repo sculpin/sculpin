@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Sculpin\Core\Tests\Source\Map;
 
 use Dflydev\DotAccessConfiguration\Configuration as Data;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Sculpin\Core\Source\Map\CalculatedDateFromFilenameMap;
 use Sculpin\Core\Source\MemorySource;
@@ -27,7 +28,7 @@ final class CalculatedDateFromFilenameMapTest extends TestCase
         $this->map = new CalculatedDateFromFilenameMap();
     }
 
-    /** @test */
+    #[Test]
     public function itShouldNotModifyAnExistingCalculatedDate(): void
     {
         $source = $this->getSourceWithCalculatedDate($timestamp = 123456);
@@ -37,7 +38,7 @@ final class CalculatedDateFromFilenameMapTest extends TestCase
         $this->assertEquals($timestamp, $source->data()->get('calculated_date'));
     }
 
-    /** @test */
+    #[Test]
     public function itShouldSetTheCalculatedDateIfFound(): void
     {
         $source = $this->getSourceWithoutCalculatedDateAndPathname("2013-12-12-sculpin-is-great.markdown");
@@ -47,7 +48,7 @@ final class CalculatedDateFromFilenameMapTest extends TestCase
         $this->assertEquals(strtotime("2013-12-12"), $source->data()->get('calculated_date'));
     }
 
-    /** @test */
+    #[Test]
     public function itShouldIncludeTheTimeIfFound(): void
     {
         $source = $this->getSourceWithoutCalculatedDateAndPathname("2013-12-12-220212-sculpin-is-great.markdown");
@@ -57,7 +58,7 @@ final class CalculatedDateFromFilenameMapTest extends TestCase
         $this->assertEquals(strtotime("2013-12-12 22:02:12"), $source->data()->get('calculated_date'));
     }
 
-    /** @test */
+    #[Test]
     public function itShouldIgnoreTheTimeIfItsProbablyNotATime(): void
     {
         $source = $this->getSourceWithoutCalculatedDateAndPathname(

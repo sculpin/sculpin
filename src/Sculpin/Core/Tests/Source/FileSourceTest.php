@@ -3,6 +3,8 @@
 declare(strict_types=1);
 namespace Sculpin\Core\Tests\Source;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use League\MimeTypeDetection\FinfoMimeTypeDetector;
 use PHPUnit\Framework\TestCase;
@@ -10,6 +12,7 @@ use Sculpin\Core\Source\FileSource;
 use Symfony\Component\Finder\SplFileInfo;
 use Sculpin\Core\Source\DataSourceInterface;
 
+#[AllowMockObjectsWithoutExpectations]
 final class FileSourceTest extends TestCase
 {
     /*
@@ -19,53 +22,49 @@ final class FileSourceTest extends TestCase
     public function makeTestSource($filename, $hasChanged = true): FileSource
     {
         return new FileSource(
-            $this->makeTestDetector(),
-            $this->makeTestDatasource(),
-            new SplFileInfo($filename, '../Fixtures', $filename),
-            false,
-            true
+            detector: $this->makeTestDetector(),
+            dataSource: $this->makeTestDatasource(),
+            file: new SplFileInfo($filename, '../Fixtures', $filename),
+            isRaw: false,
+            hasChanged: true
         );
     }
 
-    public function makeTestDetector(): MockObject
+    public function makeTestDetector(): MockObject&FinfoMimeTypeDetector
     {
         $detector = $this->createMock(FinfoMimeTypeDetector::class);
         $detector
-            ->expects($this->any())
             ->method('detectMimeType')
-            ->will($this->returnValue('text/yml'));
+            ->willReturn('text/yml');
 
         return $detector;
     }
 
-    public function makeTestDatasource(): MockObject
+    public function makeTestDatasource(): MockObject&DataSourceInterface
     {
         $datasource = $this->createMock(DataSourceInterface::class);
 
         $datasource
-            ->expects($this->any())
             ->method('dataSourceId')
-            ->will($this->returnValue('FilesystemDataSource:test'));
+            ->willReturn('FilesystemDataSource:test');
 
         return $datasource;
     }
 
-    /**
-     * @dataProvider provideTestParseYaml
-     */
+    #[DataProvider('provideTestParseYaml')]
     public function testParseYaml(string $filename, string $msg): void
     {
         $expectedOutput = $this->getErrorMessage($filename, $msg);
-        ob_end_flush();
+
         ob_start();
         $this->makeTestSource($filename);
         $output = ob_get_contents();
-        ob_clean();
+        ob_end_clean();
 
         $this->assertEquals($expectedOutput, $output);
     }
 
-    public function provideTestParseYaml(): array
+    public static function provideTestParseYaml(): array
     {
         return [
             [__DIR__ . '/../Fixtures/valid/no-end-frontmatter.yml', ''],
