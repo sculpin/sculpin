@@ -8,7 +8,9 @@ use Dflydev\DotAccessConfiguration\Configuration;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sculpin\Core\Permalink\NullPermalink;
 use Sculpin\Core\Permalink\Permalink;
+use Sculpin\Core\Permalink\PermalinkInterface;
 use Sculpin\Core\Permalink\SourcePermalinkFactory;
 use Sculpin\Core\Source\MemorySource;
 use Sculpin\Core\Source\SourceInterface;
@@ -17,8 +19,11 @@ final class SourcePermalinkFactoryTest extends TestCase
 {
     #[Test]
     #[DataProvider('provideCreateData')]
-    public function testCreate(string $defaultPermalink, SourceInterface $source, Permalink $expectedPermalink): void
-    {
+    public function testCreate(
+        string $defaultPermalink,
+        SourceInterface $source,
+        PermalinkInterface $expectedPermalink,
+    ): void {
         $sourcePermalinkFactory = new SourcePermalinkFactory($defaultPermalink);
 
         $permalink = $sourcePermalinkFactory->create($source);
@@ -31,6 +36,12 @@ final class SourcePermalinkFactoryTest extends TestCase
         return [
             'none setting for permalink' => [
                 'none',
+                self::makeTestSource('_posts/2015-01-12-from-buttercup-protects-to-broadway.md'),
+                new NullPermalink(),
+            ],
+
+            'plain setting for permalink' => [
+                'plain',
                 self::makeTestSource('_posts/2015-01-12-from-buttercup-protects-to-broadway.md'),
                 new Permalink(
                     '_posts/2015-01-12-from-buttercup-protects-to-broadway.md',
