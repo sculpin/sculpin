@@ -566,16 +566,16 @@
         },
         {
             "name": "netcarver/textile",
-            "version": "v4.1.13",
+            "version": "v4.1.19",
             "source": {
                 "type": "git",
                 "url": "https://github.com/textile/php-textile.git",
-                "reference": "9afc297da60577c8215f2e1d90676dc16d3c5fa7"
+                "reference": "8a0b9e1d51c4e7b0ee84f0e80cf825cb0f611426"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/textile/php-textile/zipball/9afc297da60577c8215f2e1d90676dc16d3c5fa7",
-                "reference": "9afc297da60577c8215f2e1d90676dc16d3c5fa7",
+                "url": "https://api.github.com/repos/textile/php-textile/zipball/8a0b9e1d51c4e7b0ee84f0e80cf825cb0f611426",
+                "reference": "8a0b9e1d51c4e7b0ee84f0e80cf825cb0f611426",
                 "shasum": ""
             },
             "require": {
@@ -621,7 +621,7 @@
                 "source": "https://github.com/textile/php-textile",
                 "wiki": "https://github.com/textile/php-textile/wiki"
             },
-            "time": "2026-12-04T14:09:14+00:00"
+            "time": "2026-12-18T16:28:36+00:00"
         },
         {
             "name": "psr/container",
