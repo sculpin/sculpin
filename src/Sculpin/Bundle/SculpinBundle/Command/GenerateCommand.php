@@ -14,12 +14,13 @@ declare(strict_types=1);
 namespace Sculpin\Bundle\SculpinBundle\Command;
 
 use React\EventLoop\Loop;
+use Sculpin\Bundle\EditorBundle\InBrowserEditorContentFetcher;
 use Sculpin\Bundle\SculpinBundle\Console\Application;
 use Sculpin\Bundle\SculpinBundle\HttpServer\DefaultContentFetcher;
 use Sculpin\Bundle\SculpinBundle\HttpServer\HttpServer;
-use Sculpin\Bundle\EditorBundle\InBrowserEditorContentFetcher;
 use Sculpin\Core\Io\ConsoleIo;
 use Sculpin\Core\Io\IoInterface;
+use Sculpin\Core\Output\HtmlMinifier;
 use Sculpin\Core\Sculpin;
 use Sculpin\Core\Source\DataSourceInterface;
 use Sculpin\Core\Source\SourceSet;
@@ -83,6 +84,12 @@ class GenerateCommand extends AbstractCommand
                 ServeCommand::getHostInputOption(),
                 new InputOption('output-dir', null, InputOption::VALUE_REQUIRED, 'Output Directory'),
                 new InputOption('source-dir', null, InputOption::VALUE_REQUIRED, 'Source Directory'),
+                new InputOption(
+                    'minify',
+                    null,
+                    InputOption::VALUE_NONE,
+                    'Minifies the generated HTML after a single-run generation.'
+                ),
             ])
             ->setHelp(<<<EOT
             The <info>generate</info> command generates a site.
@@ -196,6 +203,10 @@ class GenerateCommand extends AbstractCommand
             } while ($watch);
         }
 
+        if (!$watch && $input->getOption('minify')) {
+            $this->minifyOutput($docroot, $consoleIo);
+        }
+
         return Command::SUCCESS;
     }
 
@@ -278,5 +289,50 @@ class GenerateCommand extends AbstractCommand
         }
 
         $io->write('');
+    }
+
+     /**
+     * Minify the generated HTML documents in the output directory.
+     *
+     * @param string $dir The directory to minify
+     */
+    private function minifyOutput(string $dir, ConsoleIo $io): void
+    {
+        if (!is_dir($dir)) {
+            return;
+        }
+
+        $count = 0;
+        $bytes = 0;
+        $minifier = new HtmlMinifier();
+
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
+        );
+
+        /** @var \SplFileInfo $file */
+        foreach ($iterator as $file) {
+            if (!$file->isFile() || strtolower($file->getExtension()) !== 'html') {
+                continue;
+            }
+
+            $path = (string) $file->getPathname();
+            $original = (string) file_get_contents($path);
+            $minified = $minifier->minify($original);
+
+            if ($minified !== $original && file_put_contents($path, $minified) !== false) {
+                $count++;
+                $bytes += strlen($original) - strlen($minified);
+            }
+        }
+
+        $io->write(
+            sprintf(
+                'Minified %d HTML file%s (saved %s).',
+                $count,
+                $count === 1 ? '' : 's',
+                number_format((float) $bytes)
+            )
+        );
     }
 }
