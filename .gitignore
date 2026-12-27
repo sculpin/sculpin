@@ -13,7 +13,7 @@ clover.xml
 
 # spc
 downloads
-source
+/source
 pkgroot
 logs
 buildroot
