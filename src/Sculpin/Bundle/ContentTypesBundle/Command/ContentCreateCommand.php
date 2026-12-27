@@ -154,6 +154,14 @@ final class ContentCreateCommand extends AbstractCommand
             throw new \RuntimeException('Sculpin Application not found!');
         }
 
-        return \dirname($app->getKernel()->getProjectDir());
+        $projectDir = rtrim($app->getKernel()->getProjectDir(), DIRECTORY_SEPARATOR);
+
+        // Detect if project dir value is correct
+        if (file_exists($projectDir . '/composer.json') || is_dir($projectDir . '/source')) {
+            return $projectDir;
+        }
+
+        // Fall back to original behaviour
+        return \dirname($projectDir);
     }
 }
