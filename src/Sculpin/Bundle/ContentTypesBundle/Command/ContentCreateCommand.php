@@ -59,6 +59,12 @@ final class ContentCreateCommand extends AbstractCommand
                     "Don't generate boilerplate/placeholder/template files."
                 ),
                 new InputOption(
+                    'risky',
+                    'r',
+                    InputOption::VALUE_NONE,
+                    "Attempt to update the sculpin_site.yml file"
+                ),
+                new InputOption(
                     'taxonomy',
                     't',
                     InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY,
@@ -93,6 +99,7 @@ final class ContentCreateCommand extends AbstractCommand
         $pluralType   = $input->getArgument('type');
         $singularType = array_last(new EnglishInflector()->singularize($pluralType));
         $dryRun       = $input->getOption('dry-run');
+        $risky       = $input->getOption('risky');
         $taxonomies   = $input->getOption('taxonomy');
 
         $output->writeln('Generating new content type: <info>' . $pluralType . '</info>');
@@ -122,7 +129,13 @@ final class ContentCreateCommand extends AbstractCommand
 
         $output->writeln('Generating boilerplate for ' . $pluralType);
         $service->processManifest($boilerplateManifest);
-        $output->writeln("\nRemember to add the content type definition (displayed above) to sculpin_kernel.yml!");
+
+        if (!$risky) {
+            $output->writeln("\nRemember to add the content type definition (displayed above) to sculpin_kernel.yml!");
+        } else {
+            $output->writeln("\nAttempting to update the sculpin_kernel.yaml file");
+            $service->updateKernelYaml($pluralType, $singularType, $taxonomies);
+        }
 
         return Command::SUCCESS;
     }
