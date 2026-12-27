@@ -2,8 +2,55 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](http://keepachangelog.com/)
-and this project adheres to [Semantic Versioning](http://semver.org/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/)
+and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## 4.0.0-beta1 - TBD
+
+### Changed (Breaking Changes)
+
+* [Skip writing sources with a `none` permalink](https://github.com/sculpin/sculpin/pull/553)
+    * Having files that exist in data providers but are not written to the site
+      output is a useful way to treat data providers as metadata sources.
+    * Until now, this wasn't possible; such files would be written at their 
+      location in the tree (such as "_posts/my-post-with-permalink-none.md")
+    * More information at the PR
+    * Supported permalink values: `none`, `plain`, `pretty`, `date`, and `default`
+* [Drop support for _partials and _views](https://github.com/sculpin/sculpin/pull/579)
+    * See ticket [#577](https://github.com/sculpin/sculpin/issues/577) for more
+      info on what has changed & [how to restore the old behaviour](https://github.com/sculpin/sculpin/issues/577#issuecomment-7339502041) 
+
+### Changed
+
+* [Refinements to static binary build process](https://github.com/sculpin/sculpin/pull/569) (thanks, @henderkes!)
+* [Update ReactHTTP server creation to accept host/interface](https://github.com/sculpin/sculpin/pull/571)
+    * Results in a safer experience by pointing users to `127.0.0.1`,
+      so that other devices on the network cannot connect to the Sculpin development instance 
+    * Original experience can be restored by using `--host=0.0.0.0` or `--host=localhost`
+* [Update the editor JS to work better with events and modals](https://github.com/sculpin/sculpin/pull/570)
+* [Add "sculpin run" to the output text of the Init command](https://github.com/sculpin/sculpin/pull/573)
+* [Remove google_analytics_tracking_id from generated files](https://github.com/sculpin/sculpin/pull/575)
+* [Change generated .yml files to .yaml in the Generate command](https://github.com/sculpin/sculpin/pull/574)
+* [sculpin init improvements](https://github.com/sculpin/sculpin/pull/580)
+    * e.g., include today's date in the generated filename, standardize on
+      `.html.twig` extensions, and rename `_views` to `_layouts`
+* Various dependencies bumped to newer versions
+
+### Fixed
+
+* [Fix wrong indentation in the generated YAML content](https://github.com/sculpin/sculpin/pull/576)
+* [Update flake.lock to include PHP 8.5](https://github.com/sculpin/sculpin/pull/578)
+
+## 4.0.0-alpha4 - 2026-11-24
+
+### Changed
+
+* [Support `.yaml` config files alongside `.yml`](https://github.com/sculpin/sculpin/pull/554) (thanks, @opdavies!)
+* [Create a `.gitignore` file with sculpin init](https://github.com/sculpin/sculpin/pull/562) (thanks, @opdavies!)
+
+### Fixed
+
+* [Silence external autoloader check warnings](https://github.com/sculpin/sculpin/pull/555)
 
 ## 4.0.0-alpha3 - 2026-09-25
 
