@@ -24,34 +24,48 @@
     --gradient-bottom-left: linear-gradient(315deg, #ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
     --gradient-radial: radial-gradient(#ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
 
-    --background: var(--tame-orange);
+    --background: var(--blaze-orange);
 }
 
 body {
     background-color: var(--background);
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 header {
     background-color: var(--blaze-orange);
     border-radius: 50px;
-    margin-left: 5rem;
-    margin-right: 5rem;
+    margin: 16px 5rem;
     display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    height: 64px;
+    box-shadow: var(--carbon-grey) 2px 2px 5px;
 }
 
-header > div {
+header li {
+    list-style: none;
+    display: inline-block;
+    padding: 0 20px;
+}
+
+header > h1 {
     color: var(--carbon-white);
     font-weight: bolder;
     font-size: 2em;
+    margin-right: auto;
 }
 
-header > div > img {
+header > img.logo {
     background-color: var(--carbon-white);
     border-radius: 500px;
     border: 3px solid var(--pearl-aqua);
-    width: 32px;
-    height: 32px;
-    margin: 6px 13px 0 6px;
+    width: 48px;
+    height: 48px;
+    margin: 0 12px 0 6px;
 }
 
 nav {
