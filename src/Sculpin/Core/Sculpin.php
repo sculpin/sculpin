@@ -132,10 +132,16 @@ final readonly class Sculpin
     {
         foreach ($sourceSet->updatedSources() as $source) {
             $permalink = $this->permalinkFactory->create($source);
+
             $source->setPermalink($permalink);
             $source->data()->set('url', $permalink->relativeUrlPath());
             $source->data()->set('relative_pathname', $source->relativePathname());
             $source->data()->set('filename', $source->filename());
+
+            if (!$source->isGenerated() &&
+                SourcePermalinkFactoryInterface::PERMALINK_NONE === $source->data()->get('permalink')) {
+                $source->setShouldBeSkipped();
+            }
         }
 
         return $this;

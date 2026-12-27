@@ -31,6 +31,11 @@ class SourcePermalinkFactory implements SourcePermalinkFactoryInterface
     {
         if ($source->canBeFormatted()) {
             $relativeFilePath = $this->generatePermalinkPathname($source);
+
+            if (self::PERMALINK_NONE === $relativeFilePath) {
+                return new NullPermalink();
+            }
+
             // TODO: Make this configurable... not all index files are named index.*
             if (!str_contains(basename($relativeFilePath), 'index.')) {
                 $relativeUrlPath = $relativeFilePath;
@@ -74,7 +79,9 @@ class SourcePermalinkFactory implements SourcePermalinkFactoryInterface
         $permalink = $this->getPermaLinkTemplate($source);
 
         switch ($permalink) {
-            case 'none':
+            case self::PERMALINK_NONE:
+                return 'none';
+            case 'plain':
                 return $pathname;
             case 'pretty':
                 if ($response = $this->isDatePath($pathname)) {
