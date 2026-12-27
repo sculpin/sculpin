@@ -283,10 +283,6 @@ class ContentCreateService
         // Read the file into memory without parsing it
         $file = $fs->readFile($siteYaml) |> (fn(string $string) => explode("\n", $string));
 
-        if (!is_array($file)) {
-            throw new \Exception('Failed to read kernel YAML file: ' . $siteYaml);
-        }
-
         // Find the key that contains "sculpin_content_types"
         $key = array_find_key($file, fn ($value, $key) => str_contains($value, 'sculpin_content_types:'));
 
