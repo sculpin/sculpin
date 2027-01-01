@@ -70,17 +70,29 @@ License
 
 MIT, see [LICENSE](/LICENSE).
 
-Community
----------
+Community & Contributing
+------------------------
 
 Want to get involved? Here are a few ways:
 
-* Mention [@getsculpin](https://twitter.com/getsculpin) on Twitter
+* Mention [@sculpin@phpc.social](https://phpc.social/@sculpin) on Mastodon,
+  BlueSky, Lemmy, or other social media platforms.
 * Participate in [Sculpin's GitHub Project](https://github.com/sculpin/sculpin)
   * A great way to get started in helping with the Sculpin project is by 
     contributing to the documentation in the [sculpin.io repository](https://github.com/sculpin/sculpin.io/)
   * For support questions, please add issues to the github repository's
     [issues page](https://github.com/sculpin/sculpin/issues)
+
+### Policy on LLM Contributions (IMPORTANT)
+
+LLM contributions are not welcome in the Sculpin project.
+
+This is for a variety of reasons, the most important of which is that usage of
+LLM services perpetuates the moral and ethical injury they are built upon.
+
+Sculpin supports Bundles and Event Listeners and Themes as its primary methods
+of extensibility. If you _must_ use such tooling, perhaps those avenues will be
+sufficient for your needs.
 
 Not Invented Here
 -----------------
@@ -100,7 +112,10 @@ the following list:
 bin/docker-static-build.sh [target]
 ```
 
-Builds the `sculpin-builder` image and runs the static compile in it; the binary lands in
-`build/sculpin-<zig-target-triple>`
+Builds the `sculpin-builder` image and runs the static compile in it; the binary
+lands in `build/sculpin-<zig-target-triple>`.
 
-See https://clang.llvm.org/docs/CrossCompilation.html#target-triple and https://ziglang.org/intro/platform-support for available targets.
+For available targets, see:
+
+- https://clang.llvm.org/docs/CrossCompilation.html#target-triple
+- https://ziglang.org/intro/platform-support
