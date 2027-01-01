@@ -265,4 +265,39 @@ class ContentCreateService
 
         EOT;
     }
+
+    public function updateKernelYaml(mixed $pluralType, mixed $singularType, mixed $taxonomies): void
+    {
+        $fs = new Filesystem();
+        $siteYaml = $this->projectDir . '/app/config/sculpin_kernel.yaml';
+
+        // Check for the .yml version
+        if (!$fs->exists($siteYaml)) {
+            $siteYaml = $this->projectDir . '/app/config/sculpin_kernel.yml';
+
+            if (!$fs->exists($siteYaml)) {
+                throw new \Exception('Unable to find kernel YAML file: ' . $siteYaml);
+            }
+        }
+
+        // Read the file into memory without parsing it
+        $file = $fs->readFile($siteYaml) |> (fn(string $string) => explode("\n", $string));
+
+        // Find the key that contains "sculpin_content_types"
+        $key = array_find_key($file, fn ($value, $key) => str_contains($value, 'sculpin_content_types:'));
+
+        if (null === $key) {
+            $file[] = "sculpin_content_types:";
+            $key = array_key_last($file);
+        }
+
+        // Inject the YAML content
+        $yamlString = '    ' . $this->getYamlString($pluralType, $singularType, $taxonomies);
+        $yamlArray = explode("\n", $yamlString);
+
+        array_splice($file, $key + 1, 0, $yamlArray);
+
+        // Write the new file
+        $fs->dumpFile($siteYaml, implode("\n", $file));
+    }
 }
