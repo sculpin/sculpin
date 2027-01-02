@@ -6,3 +6,6 @@ sculpin_content_types:
         taxonomies:
             - tags
             - categories
+
+sculpin_theme:
+    theme: default/jackson

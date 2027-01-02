@@ -7,7 +7,7 @@
 
     {% if site.description is defined %}<meta name="description" content="{{ site.description }}">{% endif %}
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
-    <link rel="stylesheet" type="text/css" href="/css/style.css" />
+    <link rel="stylesheet" type="text/css" href="/{{ theme_path('css/style.css') }}" />
 
     <meta property="og:title" content="{{ site.title }}">
     {% if site.description is defined %}<meta name="og:description" content="{{ site.description }}">{% endif %}
@@ -20,7 +20,7 @@
 <body>
 {% block content_wrapper %}
     <header>
-        <img src="/img/512x512.png" alt="" class="logo">
+        <img src="/{{ theme_path('/img/512x512.png') }}" alt="" class="logo">
         <h1>{{ site.title }}</h1>
 
         <nav>

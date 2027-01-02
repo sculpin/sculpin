@@ -1,3 +1,6 @@
 sculpin_content_types:
     posts:
         enabled: false
+
+sculpin_theme:
+    theme: default/jackson

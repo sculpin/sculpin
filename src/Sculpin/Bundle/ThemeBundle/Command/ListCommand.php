@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Sculpin\Bundle\ThemeBundle\Command;
 
+use Sculpin\Bundle\ThemeBundle\ThemeRegistry;
 use Symfony\Component\Console\Command\Command;
 use Sculpin\Core\Console\Command\ContainerAwareCommand;
 use Symfony\Component\Console\Input\InputInterface;
@@ -43,6 +44,7 @@ class ListCommand extends ContainerAwareCommand
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        /** @var ThemeRegistry $themeRegistry */
         $themeRegistry = $this->getContainer()->get('sculpin_theme.theme_registry');
         $activeTheme = $themeRegistry->findActiveTheme();
         $themes = $themeRegistry->listThemes();

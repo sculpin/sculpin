@@ -24,18 +24,21 @@
     --gradient-bottom-left: linear-gradient(315deg, #ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
     --gradient-radial: radial-gradient(#ff5d00ff, #1c1c1bff, #32746dff, #00a6edff, #7de2d1ff);
 
-    --background: var(--blaze-orange);
+    --gradient-header: linear-gradient(315deg, #7de2d1ff, #00a6edff, #ff5d00ff, #ff5d00ff, #ff5d00ff);
+
+    --background: var(--tame-orange);
 }
 
 body {
     background-color: var(--background);
     margin: 0;
-    padding: 0;
+    padding: 0 10%;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 header {
     background-color: var(--blaze-orange);
+    background: var(--gradient-header);
     border-radius: 50px;
     margin: 16px 5rem;
     display: flex;
@@ -70,6 +73,32 @@ header > img.logo {
 
 nav {
 
+}
+
+main {
+    padding: 10px 150px;
+}
+
+main > h2 {
+    padding: 20px 0;
+    font-variant: small-caps;
+    font-size: 1.2em;
+    font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+    font-weight: 200;
+    letter-spacing: 2px;
+    color: var(--carbon-grey);
+}
+
+main > table {
+    width: 100%;
+    margin-top: 20px;
+}
+
+main > table > thead > tr > th,
+main > table > tbody > tr > td
+{
+    text-align: left;
+    padding: 7px 20px;
 }
 
 footer {
